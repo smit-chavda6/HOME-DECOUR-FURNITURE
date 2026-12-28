@@ -40,7 +40,7 @@ export default async function MessagesPage() {
         <ul className="space-y-3">
           {messages.map((m) => (
             <li key={m.id}>
-              <details className="group rounded-card bg-surface ring-1 ring-line transition open:ring-accent/35 hover:ring-accent/25">
+              <details className="group rounded-card bg-surface border border-line transition open:ring-accent/35 hover:ring-accent/25">
                 <summary className="flex cursor-pointer list-none items-center gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
                   <Avatar name={m.name || m.email} />
                   <div className="min-w-0 flex-1">
@@ -72,7 +72,7 @@ export default async function MessagesPage() {
                     <div className="flex items-center gap-2">
                       <a
                         href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject}`)}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-xs font-medium text-accent-ink shadow-[0_8px_24px_-10px_var(--glow)]"
+                        className="inline-flex h-9 items-center gap-1.5 rounded bg-accent px-4 text-xs font-medium text-accent-ink"
                       >
                         <Reply className="size-3.5" aria-hidden />
                         Reply

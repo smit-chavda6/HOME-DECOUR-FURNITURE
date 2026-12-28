@@ -1,12 +1,9 @@
 import { AboutValues } from "@/components/home/about-values";
 import { ArFeature } from "@/components/home/ar-feature";
 import { CategoryGrid } from "@/components/home/category-grid";
-import { ClosingCta } from "@/components/home/closing-cta";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
 import { NewArrivals } from "@/components/home/new-arrivals";
-import { ScrollStory } from "@/components/home/scroll-story";
 import { getHomeContent } from "@/lib/data/content";
 import {
   getCategoryCounts,
@@ -46,16 +43,13 @@ export default async function HomePage() {
   return (
     <>
       <Hero stats={stats} content={content} featured={featured} />
-      <Marquee />
-      <div id="collections" className="scroll-mt-20">
+      <div id="collections" className="scroll-mt-24">
         <CategoryGrid counts={counts} />
       </div>
-      <ScrollStory />
       <FeaturedProducts products={featured} />
       <ArFeature />
       <NewArrivals products={arrivals} />
       <AboutValues />
-      <ClosingCta />
     </>
   );
 }

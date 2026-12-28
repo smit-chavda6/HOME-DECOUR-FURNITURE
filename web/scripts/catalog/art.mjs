@@ -2,8 +2,8 @@
  * Hand-built SVG "studio shots" for the catalogue.
  *
  * Every product image is a front view of the piece standing on a floor in
- * front of an arched wall niche, with soft shading, a contact shadow, a little
- * styling (plants, lamps, books) and a fine grain. Drawers below take a few
+ * front of a flat wall feature (arch, jaali or colour panel), a flat shadow, a little
+ * styling (plants, lamps, books) and flat colour. Drawers below take a few
  * parameters (colour, arm style, legs…) so one function covers many products.
  *
  * Canvas is 800 × 1000 (4:5, the product card ratio).
@@ -108,20 +108,20 @@ const highlight = (x1, y, x2, op = 0.28, w = 2) =>
  *   floor: "planks" (wood boards in perspective) or "concrete"
  */
 export const PALETTES = {
-  // warm greige plaster, oak boards
-  sand: { top: "#e6e2dc", bottom: "#d6d1c9", wall: "panel", floor: "planks", floorCol: ["#b49c80", "#977f64"], skirt: "#ece9e4", wood: "#8a6c50" },
-  // pale concrete, polished concrete floor
-  clay: { top: "#dcd9d4", bottom: "#c8c4be", wall: "fluted", floor: "concrete", floorCol: ["#a6a29c", "#8b8781"], skirt: "#e2dfdb", wood: "#6d5a48" },
-  // stone grey with smoked-oak slat wall
-  sage: { top: "#dbdad4", bottom: "#c9c8c0", wall: "slats", floor: "planks", floorCol: ["#a08a71", "#85715a"], skirt: "#e1e0db", wood: "#6a5442" },
-  // cool grey plaster, concrete floor
-  mist: { top: "#dfe0e0", bottom: "#cbcdcd", wall: "panel", floor: "concrete", floorCol: ["#9e9d9a", "#83827f"], skirt: "#e8e9e9", wood: "#5d554e" },
-  // taupe plaster, walnut slats and walnut floor
-  blush: { top: "#d9d3cc", bottom: "#c5bdb4", wall: "slats", floor: "planks", floorCol: ["#6e5442", "#563f31"], skirt: "#e0dbd5", wood: "#4f3a2c" },
-  // travertine-toned fluted plaster, oak floor
-  ochre: { top: "#e2dbcf", bottom: "#cfc5b6", wall: "fluted", floor: "planks", floorCol: ["#a3876a", "#866b50"], skirt: "#e9e3da", wood: "#7a5d44" },
-  // charcoal gallery
-  noir: { top: "#2b2927", bottom: "#1c1a19", wall: "slats", floor: "planks", floorCol: ["#2c2723", "#191614"], skirt: "#33302d", wood: "#3a2e25", dark: true },
+  // undyed cotton wall with a plaster arch niche, Kota stone floor
+  sand: { wall: "#eeeae0", feature: "arch", featureCol: "#e2dcce", floor: "tiles", floorCol: "#c9c2b3", skirt: "#e2dcce", wood: "#7a4a26" },
+  // raw concrete wall with a teak jaali screen, teak boards
+  clay: { wall: "#dcd8cf", feature: "jaali", featureCol: "#8a5a35", floor: "boards", floorCol: "#9a6a44", skirt: "#cfcac0", wood: "#7a4a26" },
+  // cotton wall with a pale indigo wash panel, Kota stone floor
+  sage: { wall: "#e8e3d7", feature: "block", featureCol: "#cdd3e0", floor: "tiles", floorCol: "#bfbab0", skirt: "#ddd7ca", wood: "#6a3e1f" },
+  // grey plaster with a pale indigo arch, polished concrete floor
+  mist: { wall: "#e3e2dd", feature: "arch", featureCol: "#d1d6e2", floor: "concrete", floorCol: "#aeaba4", skirt: "#d8d6d0", wood: "#5a4a3c" },
+  // warm cotton with a teak jaali screen, teak boards
+  blush: { wall: "#ebe4d7", feature: "jaali", featureCol: "#a0714a", floor: "boards", floorCol: "#7d5333", skirt: "#ddd3c3", wood: "#5a3a22" },
+  // limewash with a sandstone arch, warm Kota stone
+  ochre: { wall: "#f0e9dc", feature: "arch", featureCol: "#e3d2b5", floor: "tiles", floorCol: "#cbbda3", skirt: "#e3d8c5", wood: "#7a4a26" },
+  // indigo: the gallery image, the same piece against the brand indigo
+  noir: { wall: "#1e2b5c", feature: "arch", featureCol: "#24336b", floor: "tiles", floorCol: "#2b3249", skirt: "#18224b", wood: "#3a2e25", dark: true },
 };
 
 /* ------------------------------------------------------------------ decor */
@@ -170,7 +170,7 @@ function floorLamp(c, x, { dir = 1, metal = "#1e1d1c", shadeCol = "#2a2928" } = 
 /** Black-framed abstract print: charcoal block, a fine line and one muted tone. */
 function wallArt(c, { x = CX, y = 150, w = 230, h = 290, tone = "#8f7d69", dark = false } = {}) {
   const x0 = x - w / 2;
-  let s = `<rect x="${x0 + 6}" y="${y + 10}" width="${w}" height="${h}" fill="#000" opacity="${dark ? 0.35 : 0.12}" filter="url(#soft)"/>`;
+  let s = `<rect x="${x0 + 6}" y="${y + 10}" width="${w}" height="${h}" fill="#000" opacity="${dark ? 0.3 : 0.1}"/>`;
   s += rect(x0, y, w, h, 1, dark ? "#141312" : "#1d1c1b");
   s += rect(x0 + 8, y + 8, w - 16, h - 16, 0, dark ? "#2e2b28" : "#f4f2ee");
   const ix = x0 + 34;
@@ -842,91 +842,82 @@ const DRAWERS = {
 };
 
 /**
- * Architectural backdrop shared by product shots and room scenes.
- * cx/span mark the feature wall area (panel or slats) behind the furniture.
+ * Flat, printed-looking backdrop shared by product shots and room scenes:
+ * one wall colour and one feature behind the furniture, drawn without light
+ * effects. Features nod to Ahmedabad: an arched plaster niche, a jaali
+ * (pierced lattice) screen, or a colour-washed panel.
+ * cx/span mark the feature area behind the furniture.
  */
 function backdrop(c, p, { w, fy, cx, span }) {
-  const wall = c.lin([[0, p.top], [1, p.bottom]]);
-  let s = `<rect width="${w}" height="${fy}" fill="${wall}"/>`;
+  let s = `<rect width="${w}" height="${fy}" fill="${p.wall}"/>`;
   const x0 = cx - span / 2;
-
-  if (p.wall === "fluted") {
-    for (let x = -10; x < w; x += 22) s += `<rect x="${x}" y="0" width="22" height="${fy}" fill="${c.flute}"/>`;
-  } else if (p.wall === "panel") {
-    const top = fy * 0.16;
-    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top - 16)}" fill="${shade(p.bottom, -0.035)}"/>`;
-    s += `<path d="M${f(x0)} ${f(fy - 16)}V${f(top)}H${f(x0 + span)}" stroke="#000" stroke-opacity="${p.dark ? 0.35 : 0.1}" stroke-width="4" fill="none"/>`;
-    s += `<path d="M${f(x0 + span)} ${f(top)}V${f(fy - 16)}" stroke="#fff" stroke-opacity="${p.dark ? 0.06 : 0.5}" stroke-width="3"/>`;
-  } else if (p.wall === "slats") {
+  const x1 = cx + span / 2;
+  if (p.feature === "arch") {
+    const top = fy * 0.1;
+    const r = span / 2;
+    s += `<path d="M${f(x0)} ${fy}V${f(top + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x1)} ${f(top + r)}V${fy}Z" fill="${p.featureCol}"/>`;
+  } else if (p.feature === "block") {
+    const top = fy * 0.14;
+    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top)}" fill="${p.featureCol}"/>`;
+  } else if (p.feature === "jaali") {
+    // A lattice of diamonds in a teak frame.
     const top = fy * 0.08;
-    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top)}" fill="${shade(p.wood, -0.45)}"/>`;
-    const slat = c.lin([[0, shade(p.wood, -0.12)], [0.5, shade(p.wood, 0.1)], [1, shade(p.wood, -0.18)]], { x2: 1, y2: 0 });
-    for (let x = x0 + 4; x + 22 <= x0 + span; x += 30) {
-      s += `<rect x="${f(x)}" y="${f(top)}" width="22" height="${f(fy - top)}" fill="${slat}"/>`;
-    }
-    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top)}" fill="${c.lin([[0, "#000", 0.25], [0.5, "#000", 0], [1, "#000", 0.1]])}"/>`;
+    const cell = 46;
+    const id = c.id("jaali");
+    c.defs.push(
+      `<pattern id="${id}" width="${cell}" height="${cell}" patternUnits="userSpaceOnUse" x="${f(x0)}" y="${f(top)}">` +
+        `<path d="M${cell / 2} 4L${cell - 4} ${cell / 2}L${cell / 2} ${cell - 4}L4 ${cell / 2}Z" fill="none" stroke="${p.featureCol}" stroke-width="5"/>` +
+        `<circle cx="${cell / 2}" cy="${cell / 2}" r="4" fill="${p.featureCol}"/></pattern>`,
+    );
+    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top)}" fill="url(#${id})"/>`;
+    s += `<rect x="${f(x0)}" y="${f(top)}" width="${f(span)}" height="${f(fy - top)}" fill="none" stroke="${p.featureCol}" stroke-width="12"/>`;
   }
-
-  // Daylight from a tall window on the left, falling across the wall.
-  const lightOp = p.dark ? 0.05 : 0.22;
-  const lw = w * 0.11;
-  const lx = w * 0.12;
-  let light = "";
-  for (let i = 0; i < 2; i++) {
-    const a = lx + i * (lw + w * 0.018);
-    const b = a + lw;
-    const yTop = fy * 0.12;
-    light += `<polygon points="${f(a)},${f(yTop + a * 0.16)} ${f(b)},${f(yTop + b * 0.16)} ${f(b + fy * 0.42)},${f(fy)} ${f(a + fy * 0.42)},${f(fy)}" fill="#fff" opacity="${lightOp}"/>`;
-  }
-  s += `<g filter="url(#soft)">${light}</g>`;
-  s += `<rect width="${w}" height="${fy}" fill="${c.rad([[0, "#fff", p.dark ? 0.06 : 0.35], [1, "#fff", 0]], { cx: 0.2, cy: 0.1, r: 0.8 })}"/>`;
   return s;
 }
 
 function floorAndSkirting(c, p, { w, h, fy, cx }) {
-  let s = `<rect y="${fy}" width="${w}" height="${h - fy}" fill="${c.lin([[0, p.floorCol[0]], [1, p.floorCol[1]]])}"/>`;
+  let s = `<rect y="${fy}" width="${w}" height="${h - fy}" fill="${p.floorCol}"/>`;
   const depth = h - fy;
-  if (p.floor === "planks") {
+  const line = p.dark ? "#000" : "#000";
+  const op = p.dark ? 0.28 : 0.13;
+  if (p.floor === "tiles") {
+    // Kota stone slabs in perspective: lines fanning from the centre, and a few rows.
+    const top = 120;
+    const bot = top * 1.9;
+    const n = Math.ceil(w / top) + 2;
+    for (let k = -n; k <= n; k++) {
+      s += `<path d="M${f(cx + k * top)} ${fy}L${f(cx + k * bot)} ${h}" stroke="${line}" stroke-opacity="${op}" stroke-width="1.5"/>`;
+    }
+    for (const t of [0.28, 0.62]) s += `<path d="M0 ${f(fy + depth * t)}H${w}" stroke="${line}" stroke-opacity="${op}" stroke-width="1.5"/>`;
+  } else if (p.floor === "boards") {
     const r = c.rand;
-    const top = 34;
+    const top = 40;
     const bot = top * 1.9;
     const n = Math.ceil(w / top);
     for (let k = -n; k <= n; k++) {
       const xt = cx + k * top;
       const xb = cx + k * bot;
-      s += `<path d="M${f(xt)} ${fy}L${f(xb)} ${h}" stroke="#000" stroke-opacity="${p.dark ? 0.35 : 0.14}" stroke-width="1.2"/>`;
-      // a butt joint somewhere along each board
+      s += `<path d="M${f(xt)} ${fy}L${f(xb)} ${h}" stroke="#000" stroke-opacity="${op + 0.04}" stroke-width="1.5"/>`;
       const t = 0.15 + r() * 0.7;
       const xa = xt + (xb - xt) * t;
-      const step = top + (bot - top) * t;
-      s += `<path d="M${f(xa)} ${f(fy + depth * t)}h${f(step)}" stroke="#000" stroke-opacity="${p.dark ? 0.3 : 0.1}" stroke-width="1"/>`;
+      s += `<path d="M${f(xa)} ${f(fy + depth * t)}h${f(top + (bot - top) * t)}" stroke="#000" stroke-opacity="${op}" stroke-width="1.2"/>`;
     }
-    s += `<rect y="${fy}" width="${w}" height="${depth}" fill="${c.lin([[0, "#fff", 0], [0.5, "#fff", p.dark ? 0.03 : 0.08], [1, "#fff", 0]], { x2: 1, y2: 0 })}"/>`;
   } else {
-    s += `<rect y="${fy}" width="${w}" height="${depth}" filter="url(#mottle)" opacity=".5"/>`;
-    s += `<path d="M0 ${f(fy + depth * 0.55)}H${w}" stroke="#000" stroke-opacity=".08" stroke-width="1.5"/>`;
+    s += `<path d="M0 ${f(fy + depth * 0.5)}H${w}" stroke="#000" stroke-opacity="${op}" stroke-width="1.5"/>`;
   }
-  // window light continuing across the floor
-  s += `<g filter="url(#soft)"><polygon points="${f(w * 0.26)},${fy} ${f(w * 0.5)},${fy} ${f(w * 0.78)},${h} ${f(w * 0.38)},${h}" fill="#fff" opacity="${p.dark ? 0.03 : 0.12}"/></g>`;
-  // ambient occlusion where the floor meets the wall, then the skirting board
-  s += `<rect y="${fy}" width="${w}" height="40" fill="${c.lin([[0, "#000", p.dark ? 0.35 : 0.12], [1, "#000", 0]])}"/>`;
-  s += `<rect y="${fy - 18}" width="${w}" height="18" fill="${p.skirt}"/>`;
-  s += `<rect y="${fy - 18}" width="${w}" height="2" fill="#fff" opacity="${p.dark ? 0.05 : 0.6}"/>`;
+  s += `<rect y="${fy - 16}" width="${w}" height="16" fill="${p.skirt}"/>`;
   return s;
 }
 
-function svgDefs(c, p) {
-  return `<defs>${c.defs.join("")}<filter id="blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="12"/></filter><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter><filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0"/></filter><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ${p.dark ? ".08" : ".05"} 0"/></filter></defs>`;
+function svgDefs(c) {
+  return `<defs>${c.defs.join("")}<filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .05" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0"/></filter></defs>`;
 }
 
-function prepare(c, p) {
-  // Fluted plaster: one gradient reused for every flute.
-  c.flute = c.lin([[0, "#000", p.dark ? 0.18 : 0.06], [0.5, "#fff", p.dark ? 0.03 : 0.22], [1, "#000", p.dark ? 0.12 : 0.04]], { x2: 1, y2: 0 });
-}
+function prepare() {}
 
+/** A flat, printed shadow under the piece. */
 function contactShadow(x, y, half, s, dark) {
-  return `<ellipse cx="${f(x)}" cy="${f(y + 8 * s)}" rx="${f(half + 30 * s)}" ry="${f(22 * s)}" fill="#000" opacity="${dark ? 0.5 : 0.24}" filter="url(#blur)"/>`
-    + `<ellipse cx="${f(x)}" cy="${f(y + 2 * s)}" rx="${f(half - 10 * s)}" ry="${f(6 * s)}" fill="#000" opacity="${dark ? 0.5 : 0.22}"/>`;
+  return `<ellipse cx="${f(x)}" cy="${f(y + 6 * s)}" rx="${f(half + 14 * s)}" ry="${f(12 * s)}" fill="#000" opacity="${dark ? 0.35 : 0.13}"/>`;
 }
 
 /**
@@ -936,7 +927,7 @@ function contactShadow(x, y, half, s, dark) {
 export function renderScene(spec, seed, paletteName = spec.palette) {
   const p = PALETTES[paletteName];
   const c = makeCtx(seed);
-  prepare(c, p);
+  prepare();
   const piece = DRAWERS[spec.kind](c, spec.opts ?? {});
   const decor = spec.decor ?? [];
   const half = piece.w / 2;
@@ -952,13 +943,12 @@ export function renderScene(spec, seed, paletteName = spec.palette) {
   const wallSvg = backdrop(c, p, { w: W, fy: FY, cx: CX, span: 520 });
   const floorSvg = floorAndSkirting(c, p, { w: W, h: H, fy: FY, cx: CX });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-${svgDefs(c, p)}
+${svgDefs(c)}
 ${wallSvg}
 ${back}
 ${floorSvg}
 ${contactShadow(CX, FY, half, 1, p.dark)}
 ${piece.svg}
-<rect width="${W}" height="${H}" filter="url(#grain)"/>
 </svg>`;
 }
 
@@ -989,7 +979,7 @@ function place(svg, x, s = 1, dy = 0) {
 export function renderRoom(spec, seed) {
   const p = PALETTES[spec.palette];
   const c = makeCtx(seed);
-  prepare(c, p);
+  prepare();
   let back = "";
   let pieces = "";
 
@@ -1026,12 +1016,11 @@ export function renderRoom(spec, seed) {
   const wallSvg = backdrop(c, p, { w: RW, fy: RFY, cx: ft.x, span: ft.w });
   const floorSvg = floorAndSkirting(c, p, { w: RW, h: RH, fy: RFY, cx: RW / 2 });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${RW} ${RH}" width="${RW}" height="${RH}" preserveAspectRatio="xMidYMid slice">
-${svgDefs(c, p)}
+${svgDefs(c)}
 ${wallSvg}
 ${back}
 ${floorSvg}
 ${rug}
 ${pieces}
-<rect width="${RW}" height="${RH}" filter="url(#grain)"/>
 </svg>`;
 }

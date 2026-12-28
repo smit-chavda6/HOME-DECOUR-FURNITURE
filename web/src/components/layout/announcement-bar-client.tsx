@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useHydrated } from "@/hooks/use-hydrated";
 import type { Banner } from "@/lib/data/content";
 
@@ -49,12 +49,10 @@ export function AnnouncementBarClient({ banner }: { banner: Banner }) {
               {external ? (
                 <a href={banner.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
                   {banner.linkLabel || "Learn more"}
-                  <ArrowRight className="size-3.5" aria-hidden />
                 </a>
               ) : (
                 <Link href={banner.href} className="inline-flex items-center gap-1 font-semibold underline underline-offset-4">
                   {banner.linkLabel || "Learn more"}
-                  <ArrowRight className="size-3.5" aria-hidden />
                 </Link>
               )}
             </>
@@ -71,7 +69,7 @@ export function AnnouncementBarClient({ banner }: { banner: Banner }) {
             }
             setClosed(true);
           }}
-          className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded-full hover:bg-black/10"
+          className="absolute top-1/2 right-3 grid size-7 -translate-y-1/2 place-items-center rounded hover:bg-black/15"
         >
           <X className="size-4" aria-hidden />
         </button>

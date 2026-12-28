@@ -105,7 +105,7 @@ export function WebXrSession({ products, initialSlug, onClose }: WebXrSessionPro
 
     const reticle = new Mesh(
       new RingGeometry(0.12, 0.15, 48).rotateX(-Math.PI / 2),
-      new MeshBasicMaterial({ color: 0xe3a56f }),
+      new MeshBasicMaterial({ color: 0xeeeae0 }),
     );
     reticle.matrixAutoUpdate = false;
     reticle.visible = false;
@@ -193,7 +193,7 @@ export function WebXrSession({ products, initialSlug, onClose }: WebXrSessionPro
   return (
     <div ref={overlay} className="fixed inset-0 z-[75] flex flex-col justify-between text-white">
       <div ref={controls} className="flex items-start justify-between gap-3 bg-gradient-to-b from-black/60 to-transparent p-4">
-        <p className="rounded-full bg-black/55 px-4 py-2 text-sm backdrop-blur">
+        <p className="rounded bg-black/55 px-4 py-2 text-sm backdrop-blur">
           {status === "starting" && "Starting AR…"}
           {status === "searching" && "Move your phone slowly to find the floor"}
           {status === "ready" && "Tap the screen to place it"}
@@ -205,7 +205,7 @@ export function WebXrSession({ products, initialSlug, onClose }: WebXrSessionPro
             onClick={undo}
             disabled={placedCount === 0}
             aria-label="Remove the last piece"
-            className="grid size-11 place-items-center rounded-full bg-black/55 backdrop-blur disabled:opacity-40"
+            className="grid size-11 place-items-center rounded bg-black/55 backdrop-blur disabled:opacity-40"
           >
             <Undo2 className="size-5" />
           </button>
@@ -213,7 +213,7 @@ export function WebXrSession({ products, initialSlug, onClose }: WebXrSessionPro
             type="button"
             onClick={onClose}
             aria-label="Exit AR"
-            className="grid size-11 place-items-center rounded-full bg-black/55 backdrop-blur"
+            className="grid size-11 place-items-center rounded bg-black/55 backdrop-blur"
           >
             <X className="size-5" />
           </button>
@@ -238,10 +238,10 @@ export function WebXrSession({ products, initialSlug, onClose }: WebXrSessionPro
             }}
             className={cn(
               "flex shrink-0 items-center gap-2 rounded-2xl p-1.5 pr-3 text-left backdrop-blur",
-              current?.id === p.id ? "bg-[#e3a56f] text-black" : "bg-black/55",
+              current?.id === p.id ? "bg-[#eeeae0] text-[#1e2b5c]" : "bg-black/55",
             )}
           >
-            <span className="relative size-10 overflow-hidden rounded-xl bg-white/10">
+            <span className="relative size-10 overflow-hidden rounded bg-white/10">
               {p.image && <Image src={p.image} alt="" fill sizes="40px" className="object-cover" />}
             </span>
             <span>

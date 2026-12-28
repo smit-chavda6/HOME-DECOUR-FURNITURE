@@ -39,7 +39,7 @@ export default async function CustomersPage() {
       ) : (
         <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {users.map((u) => (
-            <li key={u.id} className="sheen group rounded-card bg-surface p-5 ring-1 ring-line transition hover:-translate-y-0.5 hover:ring-accent/35">
+            <li key={u.id} className="group rounded-card bg-surface p-5 border border-line transition hover:-translate-y-0.5 hover:ring-accent/35">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={u.fullName || u.username} className="size-12 text-sm" />
@@ -51,8 +51,8 @@ export default async function CustomersPage() {
                 <span
                   className={
                     u.orders > 0
-                      ? "inline-flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent"
-                      : "inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1 text-xs text-muted"
+                      ? "inline-flex items-center gap-1 rounded bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent"
+                      : "inline-flex items-center gap-1 rounded bg-surface-2 px-2.5 py-1 text-xs text-muted"
                   }
                 >
                   <ShoppingBag className="size-3" aria-hidden />

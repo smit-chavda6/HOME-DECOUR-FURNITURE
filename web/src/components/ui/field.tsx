@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /** Shared look for text inputs, selects and textareas. */
 export const controlStyles =
-  "w-full rounded-xl border border-line bg-surface px-4 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent/40 disabled:opacity-60 aria-[invalid=true]:border-red-600 dark:aria-[invalid=true]:border-red-400";
+  "w-full rounded border-[1.5px] border-line bg-surface px-3.5 text-[0.9375rem] text-ink placeholder:text-muted transition-colors hover:border-concrete focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent/30 disabled:opacity-60 aria-[invalid=true]:border-madder";
 
 type FieldProps = {
   label: string;
@@ -27,17 +27,17 @@ export function Field({
 }: FieldProps) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={htmlFor} className="flex items-baseline justify-between text-sm font-medium">
+      <label htmlFor={htmlFor} className="flex items-baseline justify-between text-sm font-semibold">
         {label}
         {optional && <span className="text-xs font-normal text-muted">Optional</span>}
       </label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} className="text-sm text-red-700 dark:text-red-400">
+        <p id={`${htmlFor}-error`} className="text-sm text-madder">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-xs text-muted">{hint}</p>
+        <p className="text-[0.8125rem] text-muted">{hint}</p>
       ) : null}
     </div>
   );
@@ -97,10 +97,10 @@ export function FormMessage({ ok, children }: { ok?: boolean; children?: React.R
     <p
       role={ok ? "status" : "alert"}
       className={cn(
-        "rounded-xl border px-4 py-3 text-sm",
+        "rounded border-l-4 px-4 py-3 text-sm",
         ok
-          ? "border-emerald-700/25 bg-emerald-700/10 text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-200"
-          : "border-red-700/25 bg-red-700/10 text-red-900 dark:border-red-400/25 dark:bg-red-400/10 dark:text-red-200",
+          ? "border-sage bg-sage/10 text-ink"
+          : "border-madder bg-madder/10 text-ink",
       )}
     >
       {children}

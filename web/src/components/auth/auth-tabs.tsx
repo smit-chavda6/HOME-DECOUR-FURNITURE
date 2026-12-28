@@ -19,10 +19,10 @@ export function AuthTabs({ mode }: { mode: "login" | "register" }) {
   ] as const;
 
   return (
-    <nav aria-label="Account" className="relative grid grid-cols-2 rounded-full bg-surface-2 p-1 ring-1 ring-line">
+    <nav aria-label="Account" className="relative grid grid-cols-2 border-b border-line">
       <motion.span
         aria-hidden
-        className="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-surface shadow-sm ring-1 ring-line"
+        className="absolute bottom-[-1px] left-0 h-0.5 w-1/2 bg-teak"
         initial={reduce ? false : { x: mode === "login" ? "100%" : "0%" }}
         animate={{ x: mode === "login" ? "0%" : "100%" }}
         transition={{ type: "spring", stiffness: 320, damping: 32 }}
@@ -34,7 +34,7 @@ export function AuthTabs({ mode }: { mode: "login" | "register" }) {
           replace
           aria-current={t.key === mode ? "page" : undefined}
           className={cn(
-            "relative z-10 rounded-full py-2.5 text-center text-sm font-medium transition-colors duration-300",
+            "relative z-10 py-3 text-center text-[0.9375rem] font-semibold transition-colors",
             t.key === mode ? "text-ink" : "text-muted hover:text-ink",
           )}
         >

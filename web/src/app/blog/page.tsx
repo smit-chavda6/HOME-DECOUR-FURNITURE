@@ -19,7 +19,7 @@ export default async function BlogPage() {
     <>
       <PageHeader
         eyebrow="Journal"
-        title={<>Ideas for a home <em className="text-gradient">you love</em></>}
+        title={<>Ideas for a home you love</>}
         description="Buying advice, care guides and the trends worth trying."
         crumbs={[{ label: "Journal" }]}
       />
@@ -27,7 +27,7 @@ export default async function BlogPage() {
       <div className="container-page">
         {!lead && <p className="rounded-card bg-surface-2 px-6 py-16 text-center text-muted">New articles are on the way.</p>}
         {lead && <Link href={`/blog/${lead.slug}`} className="group grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-surface-2">
+          <div className="relative aspect-[4/3] overflow-hidden rounded bg-surface-2">
             <Image src={assetUrl(lead.image)!} alt="" fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
           <div>

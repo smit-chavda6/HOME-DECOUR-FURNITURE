@@ -20,7 +20,7 @@ export function LoginForm() {
   const [state, action] = useActionState(loginAction, initial);
 
   return (
-    <form action={action} className="stagger space-y-5" noValidate>
+    <form action={action} className="space-y-5" noValidate>
       <input type="hidden" name="next" value={next} />
       <FormMessage>{state.message}</FormMessage>
 
@@ -45,7 +45,7 @@ export function LoginForm() {
         />
       </Field>
 
-      <SubmitButton size="lg" className="sheen w-full" pendingText="Logging in…">
+      <SubmitButton size="lg" className="w-full" pendingText="Logging in…">
         Log in
       </SubmitButton>
     </form>
@@ -59,7 +59,7 @@ export function RegisterForm() {
   const e = state.errors ?? {};
 
   return (
-    <form action={action} className="stagger space-y-5" noValidate>
+    <form action={action} className="space-y-5" noValidate>
       <input type="hidden" name="next" value={next} />
       <FormMessage>{state.message}</FormMessage>
 
@@ -84,7 +84,7 @@ export function RegisterForm() {
         <PasswordInput id="password" name="password" autoComplete="new-password" error={e.password} required meter />
       </Field>
 
-      <SubmitButton size="lg" className="sheen w-full" pendingText="Creating account…">
+      <SubmitButton size="lg" className="w-full" pendingText="Creating account…">
         Create account
       </SubmitButton>
     </form>

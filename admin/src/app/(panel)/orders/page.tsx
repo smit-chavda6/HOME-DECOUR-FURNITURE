@@ -22,7 +22,7 @@ const STEPS = [
 function Progress({ status }: { status: string }) {
   if (status === "cancelled") {
     return (
-      <p className="inline-flex items-center gap-2 rounded-full bg-red-600/12 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-300">
+      <p className="inline-flex items-center gap-2 rounded bg-red-600/12 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-300">
         <X className="size-3.5" aria-hidden />
         Cancelled · items returned to stock
       </p>
@@ -30,7 +30,7 @@ function Progress({ status }: { status: string }) {
   }
   if (status === "pending_payment") {
     return (
-      <p className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-300">
+      <p className="inline-flex items-center gap-2 rounded bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-300">
         <CreditCard className="size-3.5" aria-hidden />
         Waiting for online payment
       </p>
@@ -47,7 +47,7 @@ function Progress({ status }: { status: string }) {
             <span className="flex flex-col items-center gap-1">
               <span
                 className={cn(
-                  "grid size-8 place-items-center rounded-full transition",
+                  "grid size-8 place-items-center rounded transition",
                   done
                     ? "bg-accent text-accent-ink shadow-[0_6px_18px_-6px_var(--glow)]"
                     : "bg-surface-2 text-muted ring-1 ring-line",
@@ -59,7 +59,7 @@ function Progress({ status }: { status: string }) {
               <span className={cn("text-[0.68rem]", done ? "font-medium text-ink" : "text-muted")}>{s.label}</span>
             </span>
             {i < STEPS.length - 1 && (
-              <span className="mx-1 mb-5 h-0.5 flex-1 overflow-hidden rounded-full bg-line">
+              <span className="mx-1 mb-5 h-0.5 flex-1 overflow-hidden rounded bg-line">
                 <span className={cn("block h-full bg-accent transition-all", i < at ? "w-full" : "w-0")} />
               </span>
             )}
@@ -111,14 +111,14 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
               href={f.value ? `/orders?status=${f.value}` : "/orders"}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm whitespace-nowrap transition",
+                "inline-flex shrink-0 items-center gap-2 rounded border px-4 py-2 text-sm whitespace-nowrap transition",
                 active
                   ? "border-transparent bg-accent font-medium text-accent-ink shadow-[0_8px_24px_-10px_var(--glow)]"
                   : "border-line bg-surface hover:border-accent/40 hover:text-accent",
               )}
             >
               {f.label}
-              <span className={cn("rounded-full px-1.5 font-mono text-[0.65rem]", active ? "bg-black/15" : "bg-surface-2 text-muted")}>{f.n}</span>
+              <span className={cn("rounded px-1.5 font-mono text-[0.65rem]", active ? "bg-black/15" : "bg-surface-2 text-muted")}>{f.n}</span>
             </Link>
           );
         })}
@@ -129,7 +129,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
       ) : (
         <ul className="space-y-4">
           {orders.map((order) => (
-            <li key={order.id} className="sheen rounded-card bg-surface p-5 ring-1 ring-line transition hover:ring-accent/30 sm:p-6">
+            <li key={order.id} className="rounded-card bg-surface p-5 border border-line transition hover:ring-accent/30 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex min-w-0 items-start gap-3">
                   <Avatar name={order.fullName || order.email} />
@@ -149,7 +149,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
                   <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{formatPrice(order.total)}</p>
                   <p className="text-xs text-muted">
                     {paymentLabel(order.paymentMethod)}
-                    {order.paymentStatus === "paid" && <span className="ml-1 rounded-full bg-sage/15 px-1.5 text-sage">paid</span>}
+                    {order.paymentStatus === "paid" && <span className="ml-1 rounded bg-sage/15 px-1.5 text-sage">paid</span>}
                   </p>
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/orders">)
                   <Progress status={order.status} />
                   <ul className="flex flex-wrap gap-2 text-sm">
                     {order.lines.map((line, i) => (
-                      <li key={`${line.productId}-${i}`} className="rounded-full bg-surface-2 px-3 py-1 tabular-nums">
+                      <li key={`${line.productId}-${i}`} className="rounded bg-surface-2 px-3 py-1 tabular-nums">
                         <span className="text-muted">{line.quantity} ×</span> {line.name}{" "}
                         <span className="text-muted">· {formatPrice(line.price)}</span>
                       </li>

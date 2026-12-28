@@ -13,12 +13,11 @@ const sections: BlockSection[] = [
   {
     title: "Headline",
     icon: "headline",
-    description: "Three short lines. The third is set in the copper italic accent.",
+    description: "Three short lines, read on the shop as one sentence. A full stop is added if you leave it off.",
     fields: [
-      { name: "eyebrow", label: "Small text above", optional: true, wide: true, maxLength: 80 },
       { name: "line1", label: "Line 1", maxLength: 40 },
       { name: "line2", label: "Line 2", maxLength: 40 },
-      { name: "line3", label: "Line 3 (accent)", maxLength: 40 },
+      { name: "line3", label: "Line 3", maxLength: 40 },
       { name: "sentence", label: "Sentence under the headline", type: "textarea", optional: true, maxLength: 300 },
     ],
   },

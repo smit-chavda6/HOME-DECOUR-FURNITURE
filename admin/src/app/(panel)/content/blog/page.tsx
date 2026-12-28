@@ -55,7 +55,7 @@ export default async function BlogListPage() {
             return (
               <li
                 key={p.id}
-                className="group flex flex-col overflow-hidden rounded-card bg-surface ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-accent/40"
+                className="group flex flex-col overflow-hidden rounded-card bg-surface border border-line transition duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] hover:ring-accent/40"
               >
                 <Link href={`/content/blog/${p.id}`} className="relative block aspect-[16/9] overflow-hidden bg-surface-2">
                   {cover ? (
@@ -69,7 +69,7 @@ export default async function BlogListPage() {
                   <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                   <span
                     className={cn(
-                      "absolute top-3 left-3 rounded-full px-2.5 py-1 font-mono text-[0.62rem] font-bold tracking-wider uppercase backdrop-blur",
+                      "absolute top-3 left-3 rounded px-2.5 py-1 font-mono text-[0.62rem] font-bold tracking-wider backdrop-blur",
                       p.status === "published" ? "bg-emerald-500/85 text-white" : "bg-white/80 text-stone-800",
                     )}
                   >
@@ -95,7 +95,7 @@ export default async function BlogListPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View ${p.title} in the shop`}
-                          className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+                          className="grid size-8 place-items-center rounded text-muted transition hover:bg-surface-2 hover:text-ink"
                         >
                           <ExternalLink className="size-3.5" aria-hidden />
                         </a>
@@ -103,7 +103,7 @@ export default async function BlogListPage() {
                       <Link
                         href={`/content/blog/${p.id}`}
                         aria-label={`Edit ${p.title}`}
-                        className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+                        className="grid size-8 place-items-center rounded text-muted transition hover:bg-surface-2 hover:text-ink"
                       >
                         <PencilLine className="size-3.5" aria-hidden />
                       </Link>

@@ -33,7 +33,7 @@ export function ArStudio({ products }: { products: ProductDetail[] }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div>
-        <div className="relative overflow-hidden rounded-panel">
+        <div className="relative overflow-hidden rounded">
           <ModelViewer
             key={selected.id}
             src={selected.modelUrl!}
@@ -70,7 +70,7 @@ export function ArStudio({ products }: { products: ProductDetail[] }) {
           </Button>
         </div>
 
-        <p className="mt-5 flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">
+        <p className="mt-5 flex items-start gap-3 rounded bg-surface-2 px-4 py-3 text-sm text-muted">
           <Smartphone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
           Drag to rotate and pinch to zoom. On an Android phone or iPhone, tap “View in your room” to place
           the piece on your floor at real size. AR is not available on computers.
@@ -91,7 +91,7 @@ export function ArStudio({ products }: { products: ProductDetail[] }) {
                   product.id === selected.id ? "bg-surface ring-accent" : "ring-transparent hover:bg-surface",
                 )}
               >
-                <span className="relative block aspect-square overflow-hidden rounded-xl bg-surface-2">
+                <span className="relative block aspect-square overflow-hidden rounded bg-surface-2">
                   {product.image && (
                     <Image src={product.image} alt="" fill sizes="160px" className="object-contain p-2" />
                   )}

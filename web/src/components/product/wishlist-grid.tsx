@@ -21,7 +21,7 @@ export function WishlistGrid() {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-panel bg-surface-2 px-6 py-20 text-center">
+      <div className="flex flex-col items-center rounded bg-surface-2 px-6 py-20 text-center">
         <Heart className="size-10 text-muted" aria-hidden />
         <h2 className="mt-5 font-display text-2xl">Nothing saved yet</h2>
         <p className="mt-2 max-w-sm text-muted">Tap the heart on a piece you like and it will wait for you here.</p>

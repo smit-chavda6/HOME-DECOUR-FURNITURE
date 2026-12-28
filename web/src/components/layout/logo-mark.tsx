@@ -1,50 +1,43 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The Home Decor mark: a black steel window with one pane lit by the sun,
- * the same window that lights the room in the home page hero. It stands for
- * the store's promise: see the piece in your own room, in your own light.
+ * The Home Decor mark: a lowercase "h" that is also a chair seen from the
+ * side, with a teak cushion on the seat.
  *
- * The geometry is exported so the intro loader can draw the same mark, and
- * the favicon/app icons (app/icon.svg, scripts/brand/icons.mjs) match it.
+ * The geometry is exported so the loader can draw it; the favicon and app
+ * icons (scripts/brand/icons.mjs) and the admin panel's brand.tsx match it.
  */
 export const MARK = {
-  /** Outer frame (rounded square) and the cross of mullions. */
-  frame: "M12 7h24a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z",
-  mullions: "M24 7v34M7 24h34",
-  /** The sunlit pane (top left). */
-  pane: "M11.5 11.5h10v10h-10z",
-  stroke: 3.4,
+  /** back post, seat and front leg: the h */
+  frame: "M11.5 5H15a1.5 1.5 0 0 1 1.5 1.5V25H37a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 37 43h-3.5a1.5 1.5 0 0 1-1.5-1.5v-10H16.5v10A1.5 1.5 0 0 1 15 43h-3.5a1.5 1.5 0 0 1-1.5-1.5v-35A1.5 1.5 0 0 1 11.5 5z",
+  cushion: "M20.5 18.5H36a2.5 2.5 0 0 1 0 5H20.5a2.5 2.5 0 0 1 0-5z",
 } as const;
 
-export function LogoMark({ className, title }: { className?: string; title?: string }) {
+export function LogoMark({
+  className,
+  title,
+  tone = "theme",
+}: {
+  className?: string;
+  title?: string;
+  /** "cotton" is for indigo panels, which are dark in both themes. */
+  tone?: "theme" | "cotton";
+}) {
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="4 4 40 40"
       className={cn("size-8 shrink-0", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
-      fill="none"
     >
-      <defs>
-        <linearGradient id="hd-sun" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f3cf9e" />
-          <stop offset="1" stopColor="#e3a56f" />
-        </linearGradient>
-      </defs>
-      <path d={MARK.pane} fill="url(#hd-sun)" />
-      <path d={MARK.frame} stroke="currentColor" strokeWidth={MARK.stroke} />
-      <path d={MARK.mullions} stroke="currentColor" strokeWidth={MARK.stroke * 0.8} />
+      <path d={MARK.frame} fill={tone === "cotton" ? "var(--on-indigo)" : "var(--accent)"} />
+      <path d={MARK.cushion} fill={tone === "cotton" ? "#d39b68" : "var(--teak)"} />
     </svg>
   );
 }
 
-/**
- * "Home Decor" set like the site's headlines: the display face, with "Decor"
- * in the copper italic serif used for accent words, and a small "Furniture"
- * line underneath.
- */
+/** "Home Decor" in the heading serif, with a small "Furniture" line under it. */
 export function Wordmark({
   className,
   sub = true,
@@ -56,25 +49,12 @@ export function Wordmark({
 }) {
   return (
     <span className={cn("flex flex-col leading-none", className)}>
-      <span
-        className={cn(
-          "font-display text-[1.15rem] font-semibold tracking-[-0.035em]",
-          tone === "white" ? "text-white" : "text-ink",
-        )}
-      >
-        Home{" "}
-        <em className="text-gradient pr-[0.08em] font-serif text-[1.08em] font-normal tracking-[-0.01em] italic">
-          Decor
-        </em>
+      <span className={cn("font-display text-[1.3rem] tracking-[-0.01em] whitespace-nowrap", tone === "white" ? "text-white" : "text-ink")}>
+        Home Decor
       </span>
       {sub && (
-        <span
-          className={cn(
-            "mt-1 font-mono text-[0.5rem] tracking-[0.42em] uppercase",
-            tone === "white" ? "text-white/55" : "text-muted",
-          )}
-        >
-          Furniture
+        <span className={cn("mt-1 hidden text-[0.72rem] font-medium whitespace-nowrap sm:block", tone === "white" ? "text-white/65" : "text-muted")}>
+          Furniture, Ahmedabad
         </span>
       )}
     </span>

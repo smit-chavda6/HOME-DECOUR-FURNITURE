@@ -14,7 +14,6 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  ShoppingBag,
   Truck,
 } from "lucide-react";
 import { Button, buttonStyles } from "@/components/ui/button";
@@ -27,7 +26,6 @@ import {
 } from "@/lib/actions/checkout";
 import type { CurrentUser } from "@/lib/auth";
 import { FREE_SHIPPING_FROM, calculateTotals } from "@/lib/pricing";
-import { delay } from "@/lib/motion";
 import { cn, formatPrice } from "@/lib/utils";
 import { addressSchema, type FieldErrors } from "@/lib/validation";
 import { useCart } from "@/stores/cart";
@@ -84,21 +82,20 @@ function Stepper({ step, onJump }: { step: number; onJump: (n: number) => void }
             >
               <span
                 className={cn(
-                  "grid size-8 place-items-center rounded-full border text-xs font-semibold transition-all duration-500",
-                  done && "border-transparent bg-accent text-accent-ink",
-                  active && "border-accent text-accent shadow-[0_0_0_4px_var(--glow)]",
+                  "grid size-8 place-items-center rounded border-[1.5px] text-sm font-semibold transition-colors",
+                  done && "border-teak bg-teak text-bg",
+                  active && "border-accent bg-accent text-accent-ink",
                   !done && !active && "border-line text-muted",
                 )}
               >
                 {done ? <Check className="size-4" aria-hidden /> : i + 1}
               </span>
-              {active && <span aria-hidden className="ping-soft absolute size-8 rounded-full border border-accent" />}
-              <span className={cn("hidden font-medium sm:inline", active || done ? "text-ink" : "text-muted")}>{label}</span>
+              <span className={cn("hidden font-semibold sm:inline", active || done ? "text-ink" : "text-muted")}>{label}</span>
             </button>
             {i < steps.length - 1 && (
               <span className="relative h-px flex-1 overflow-hidden bg-line">
                 <motion.span
-                  className="absolute inset-y-0 left-0 bg-accent"
+                  className="absolute inset-y-0 left-0 bg-teak"
                   animate={{ width: done ? "100%" : "0%" }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 />
@@ -146,9 +143,8 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
 
   if (hydrated && cartItems.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-panel border border-line bg-surface px-6 py-20 text-center">
-        <ShoppingBag className="size-10 text-muted" aria-hidden />
-        <h2 className="mt-5 text-2xl font-semibold">Your cart is empty</h2>
+      <div className="flex flex-col items-center rounded border border-line bg-surface px-6 py-20 text-center">
+        <h2 className="text-3xl">Your cart is empty</h2>
         <p className="mt-2 max-w-sm text-muted">Add a piece or two, then come back here to check out.</p>
         <Link href="/shop" className={buttonStyles({ className: "mt-6" })}>
           Browse furniture
@@ -224,7 +220,7 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
           name: "Home Decor Furniture",
           description: `Order ${orderId.slice(-8).toUpperCase()}`,
           prefill: { name: payment.name, email: payment.email, contact: payment.phone },
-          theme: { color: "#e3a56f" },
+          theme: { color: "#1e2b5c" },
           handler: async (response: RazorpayResponse) => {
             const confirmed = await confirmPaymentAction({
               orderId,
@@ -264,17 +260,15 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-16">
       <div className="min-w-0">
-        <div className="enter-rise" style={delay(350)}>
+        <div>
           <Stepper step={step} onJump={go} />
         </div>
 
         <div
-          className="enter-rise relative mt-8 overflow-hidden rounded-panel bg-surface p-6 ring-1 ring-line sm:p-10"
-          style={delay(450)}
+          className="relative mt-8 overflow-hidden rounded border border-line bg-surface p-6 sm:p-10"
         >
-          <div aria-hidden className="pointer-events-none absolute top-0 right-10 left-10 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
-          <p className="font-mono text-xs tracking-[0.2em] text-muted uppercase">
-            Step {step + 1} of {steps.length} · {steps[step]}
+          <p className="text-sm font-semibold text-teak">
+            Step {step + 1} of {steps.length}: {steps[step]}
           </p>
           <AnimatePresence mode="wait" custom={direction} initial={false}>
             <motion.section
@@ -293,9 +287,9 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
                     ev.preventDefault();
                     continueFromAddress();
                   }}
-                  className="stagger mt-3 space-y-5"
+                  className="mt-3 space-y-5"
                 >
-                  <h2 className="text-3xl font-semibold">Where should we deliver?</h2>
+                  <h2 className="text-3xl">Where should we deliver?</h2>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Full name" htmlFor="fullName" error={e.fullName}>
                       <Input id="fullName" autoComplete="name" value={address.fullName} onChange={set("fullName")} error={e.fullName} />
@@ -333,8 +327,8 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
               )}
 
               {step === 1 && (
-                <div className="stagger mt-3 space-y-6">
-                  <h2 className="text-3xl font-semibold">How would you like to pay?</h2>
+                <div className="mt-3 space-y-6">
+                  <h2 className="text-3xl">How would you like to pay?</h2>
                   <fieldset className="grid gap-3 sm:grid-cols-2">
                     <legend className="sr-only">Payment method</legend>
                     {[
@@ -356,10 +350,10 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
                       <label
                         key={option.value}
                         className={cn(
-                          "ring-glow relative flex cursor-pointer flex-col gap-6 rounded-card border p-6 transition-all duration-300",
+                          "relative flex cursor-pointer flex-col gap-5 rounded border-[1.5px] p-5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
                           method === option.value
-                            ? "border-accent bg-accent/[0.07] shadow-[0_0_0_4px_var(--glow)]"
-                            : "border-line bg-surface hover:-translate-y-0.5 hover:border-ink/25",
+                            ? "border-accent bg-accent/[0.05]"
+                            : "border-line bg-bg hover:border-concrete",
                           !option.enabled && "pointer-events-none opacity-45",
                         )}
                       >
@@ -373,12 +367,12 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
                           className="sr-only"
                         />
                         <span className="flex items-center justify-between">
-                          <span className="glass grid size-11 place-items-center rounded-2xl text-accent">
-                            <option.icon className="size-5" aria-hidden />
+                          <span className="text-teak">
+                            <option.icon className="size-6" aria-hidden />
                           </span>
                           <span
                             className={cn(
-                              "grid size-6 place-items-center rounded-full border transition-colors",
+                              "grid size-6 place-items-center rounded-full border-[1.5px] transition-colors",
                               method === option.value ? "border-accent bg-accent text-accent-ink" : "border-line",
                             )}
                           >
@@ -420,9 +414,9 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
               )}
 
               {step === 2 && (
-                <div className="stagger mt-3 space-y-6">
-                  <h2 className="text-3xl font-semibold">Check and place your order</h2>
-                  <dl className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface text-sm">
+                <div className="mt-3 space-y-6">
+                  <h2 className="text-3xl">Check and place your order</h2>
+                  <dl className="divide-y divide-line overflow-hidden rounded border border-line bg-bg text-[0.9375rem]">
                     {[
                       { label: "Deliver to", value: `${address.fullName}, ${addressLines}`, step: 0 },
                       { label: "Contact", value: `${address.phone} · ${address.email}`, step: 0 },
@@ -431,7 +425,7 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
                       <div key={row.label} className="grid grid-cols-[6.5rem_1fr_auto] items-start gap-4 px-5 py-4">
                         <dt className="text-muted">{row.label}</dt>
                         <dd className="min-w-0 break-words">{row.value}</dd>
-                        <button type="button" onClick={() => go(row.step)} className="text-xs font-medium text-accent hover:underline">
+                        <button type="button" onClick={() => go(row.step)} className="text-sm font-semibold text-accent underline underline-offset-4">
                           Change
                         </button>
                       </div>
@@ -451,7 +445,7 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
                       <ArrowLeft aria-hidden />
                       Back
                     </Button>
-                    <Button size="lg" onClick={placeOrder} disabled={pending || !hydrated} className={cn("min-w-56", !pending && "sheen")}>
+                    <Button size="lg" onClick={placeOrder} disabled={pending || !hydrated} className="min-w-56">
                       {pending ? <LoaderCircle className="animate-spin" aria-hidden /> : <Lock aria-hidden />}
                       {pending ? "Placing order…" : method === "cod" ? `Place order · ${formatPrice(totals.total)}` : `Pay ${formatPrice(totals.total)}`}
                     </Button>
@@ -466,21 +460,21 @@ export function CheckoutForm({ user, onlinePayment }: CheckoutFormProps) {
           </AnimatePresence>
         </div>
 
-        <ul className="enter-rise mt-6 grid gap-3 text-sm text-muted sm:grid-cols-3" style={delay(650)}>
+        <ul className="mt-6 grid gap-3 text-sm text-muted sm:grid-cols-3">
           {[
             { icon: ShieldCheck, text: "Prices re-checked on our side" },
             { icon: Truck, text: "Delivered and assembled" },
             { icon: Mail, text: "Order updates by email" },
           ].map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-2.5 rounded-2xl bg-surface-2/60 px-4 py-3">
-              <Icon className="size-4 shrink-0 text-accent" aria-hidden />
+            <li key={text} className="flex items-center gap-2.5">
+              <Icon className="size-4 shrink-0 text-teak" aria-hidden />
               {text}
             </li>
           ))}
         </ul>
       </div>
 
-      <aside className="enter-rise lg:sticky lg:top-24 lg:self-start" style={delay(550)}>
+      <aside className="lg:sticky lg:top-24 lg:self-start">
         <OrderCard
           items={cartItems}
           totals={totals}

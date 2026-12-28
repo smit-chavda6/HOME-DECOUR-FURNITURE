@@ -11,7 +11,7 @@ export default function LoginPage() {
   return (
     <AuthShell
       mode="login"
-      title={<>Welcome <em className="text-gradient">back</em></>}
+      title={<>Welcome back</>}
       description="Log in to check out, track orders and review your furniture."
     >
       <LoginForm />

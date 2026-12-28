@@ -53,7 +53,7 @@ function Group({
   return (
     <section className={cn("rounded-card bg-surface p-5 ring-1 ring-line sm:p-6", className)}>
       <div className="mb-5 flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+        <span className="grid size-9 shrink-0 place-items-center rounded bg-accent-soft text-accent">
           <Icon className="size-4" aria-hidden />
         </span>
         <div>
@@ -75,7 +75,7 @@ function PreviewCard({ p }: { p: Preview }) {
   const was = Number(p.originalPrice) || 0;
   const stock = Number(p.stock) || 0;
   return (
-    <div className="overflow-hidden rounded-card bg-surface ring-1 ring-line">
+    <div className="overflow-hidden rounded-card bg-surface border border-line">
       <div className="relative aspect-[4/3] bg-surface-2">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -86,9 +86,9 @@ function PreviewCard({ p }: { p: Preview }) {
           </span>
         )}
         <span className="absolute top-3 left-3 flex gap-1.5">
-          {p.badge && <span className="rounded-full bg-black/60 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">{p.badge}</span>}
+          {p.badge && <span className="rounded bg-black/60 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">{p.badge}</span>}
           {p.modelUrl && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
+            <span className="inline-flex items-center gap-1 rounded bg-black/60 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
               <Box className="size-3" aria-hidden />
               3D
             </span>
@@ -238,7 +238,7 @@ export function ProductForm({ product }: { product?: ProductFormValues }) {
             ).map(([name, label, sub]) => (
               <label
                 key={name}
-                className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-[var(--field)] px-4 py-3 text-sm transition has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10"
+                className="flex cursor-pointer items-center gap-3 rounded border border-line bg-[var(--field)] px-4 py-3 text-sm transition has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10"
               >
                 <input type="checkbox" name={name} defaultChecked={checked(name)} className="size-4 accent-[var(--accent)]" />
                 <span>
@@ -250,7 +250,7 @@ export function ProductForm({ product }: { product?: ProductFormValues }) {
           </div>
         </Group>
 
-        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded-full p-2">
+        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded p-2">
           <SubmitButton size="lg" pendingText="Saving…" disabled={uploading}>
             {initial.id ? "Save product" : "Create product"}
           </SubmitButton>

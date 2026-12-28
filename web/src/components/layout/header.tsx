@@ -16,25 +16,25 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       aria-label={`${site.name} home`}
-      className={className ?? "flex items-center gap-2.5"}
+      className={className ?? "flex items-center gap-3"}
     >
-      <LogoMark className="size-8 text-ink" />
+      <LogoMark className="size-9 text-ink" />
       <Wordmark />
     </Link>
   );
 }
 
-/** Floating glass navigation bar. */
+/** Full-width bar: logo, the five rooms, then search, theme, saved, account and cart. */
 export function Header() {
   return (
-    <header className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-4">
-      <div className="glass-strong pointer-events-auto mx-auto flex h-14 max-w-[84rem] items-center justify-between gap-3 rounded-full pr-2 pl-3 shadow-[var(--shadow)] sm:pl-5">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-4">
         <div className="flex items-center gap-1">
           <MobileNav />
           <Logo />
         </div>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           {/* The active link depends on the URL, which is only known per request. */}
           <Suspense fallback={<NavLinksFallback />}>
             <NavLinks />

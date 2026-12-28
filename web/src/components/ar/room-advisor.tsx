@@ -150,7 +150,7 @@ export function RoomAdvisor() {
             {result.palette.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-2">
                 {result.palette.map((colour) => (
-                  <li key={colour} className="rounded-full border border-line px-3 py-1 text-sm capitalize">
+                  <li key={colour} className="rounded-sm border border-line px-3 py-1 text-sm capitalize">
                     {colour}
                   </li>
                 ))}

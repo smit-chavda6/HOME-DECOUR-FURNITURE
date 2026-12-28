@@ -41,7 +41,7 @@ function IconButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink disabled:opacity-30",
+        "grid size-8 shrink-0 place-items-center rounded text-muted transition-colors hover:bg-surface-2 hover:text-ink disabled:opacity-30",
         danger && "hover:bg-red-600/10 hover:text-red-700 dark:hover:text-red-400",
       )}
     >
@@ -75,7 +75,7 @@ export function FaqEditor({ initial }: { initial: Faq }) {
       )}
 
       {groups.map((group, gi) => (
-        <section key={gi} className="rounded-card bg-surface p-5 ring-1 ring-line sm:p-6">
+        <section key={gi} className="rounded-card bg-surface p-5 border border-line sm:p-6">
           <div className="flex items-start gap-2">
             <div className="min-w-0 flex-1">
               <label htmlFor={`g-${gi}`} className="eyebrow">
@@ -109,7 +109,7 @@ export function FaqEditor({ initial }: { initial: Faq }) {
               const qErr = e[`groups.${gi}.items.${ii}.q`];
               const aErr = e[`groups.${gi}.items.${ii}.a`];
               return (
-                <li key={ii} className="flex gap-2 rounded-2xl border border-line bg-[var(--field)] p-3 transition focus-within:border-accent/40">
+                <li key={ii} className="flex gap-2 rounded border border-line bg-[var(--field)] p-3 transition focus-within:border-accent/40">
                   <div className="min-w-0 flex-1 space-y-2">
                     <Input
                       aria-label={`Question ${ii + 1}`}
@@ -172,7 +172,7 @@ export function FaqEditor({ initial }: { initial: Faq }) {
         Add group
       </Button>
 
-      <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded-[1.5rem] p-2">
+      <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded p-2">
         <SubmitButton size="lg" pendingText="Saving…">Save FAQ</SubmitButton>
         <div className="min-w-0 flex-1">
           <FormMessage ok={state.ok}>{state.message}</FormMessage>

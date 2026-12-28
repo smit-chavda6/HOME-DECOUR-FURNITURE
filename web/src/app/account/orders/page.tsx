@@ -23,7 +23,7 @@ async function OrdersContent() {
 
   if (orders.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-panel bg-surface-2 px-6 py-20 text-center">
+      <div className="flex flex-col items-center rounded bg-surface-2 px-6 py-20 text-center">
         <PackageOpen className="size-10 text-muted" aria-hidden />
         <h2 className="mt-5 font-display text-2xl">No orders yet</h2>
         <p className="mt-2 max-w-sm text-muted">
@@ -65,7 +65,7 @@ async function OrdersContent() {
           <ul className="divide-y divide-line px-5 sm:px-6">
             {order.lines.map((line) => (
               <li key={`${order.id}-${line.productId}`} className="flex flex-wrap gap-4 py-5">
-                <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-surface-2">
+                <div className="relative size-20 shrink-0 overflow-hidden rounded bg-surface-2">
                   {line.image && (
                     <Image src={line.image} alt="" fill sizes="80px" className="object-cover" />
                   )}

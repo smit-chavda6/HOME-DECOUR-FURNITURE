@@ -6,6 +6,7 @@ import { BadgeCheck, ChevronRight, PackageCheck, RotateCcw, ScanLine, Truck } fr
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { PurchasePanel } from "@/components/product/purchase-panel";
+import { SizeDiagram } from "@/components/product/size-diagram";
 import { Stars } from "@/components/ui/stars";
 import {
   getAllProductSlugs,
@@ -58,11 +59,11 @@ const dateFormat = new Intl.DateTimeFormat("en-IN", {
 function Detail({ title, children, open }: { title: string; children: React.ReactNode; open?: boolean }) {
   return (
     <details open={open} className="group border-b border-line">
-      <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-medium [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-5 font-semibold [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronRight className="size-4 transition-transform group-open:rotate-90" aria-hidden />
       </summary>
-      <div className="pb-6 text-sm leading-relaxed text-muted">{children}</div>
+      <div className="pb-6 text-[0.9375rem] leading-relaxed text-muted">{children}</div>
     </details>
   );
 }
@@ -72,9 +73,7 @@ async function Reviews({ product }: { product: ProductDetail }) {
 
   return (
     <section id="reviews" className="container-page mt-24 scroll-mt-24">
-      <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-        Customer reviews
-      </h2>
+      <h2 className="text-[clamp(2rem,3.4vw,2.75rem)]">Customer reviews</h2>
 
       {count === 0 ? (
         <p className="mt-6 max-w-xl text-muted">
@@ -84,7 +83,7 @@ async function Reviews({ product }: { product: ProductDetail }) {
       ) : (
         <div className="mt-10 grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
           <div>
-            <p className="font-display text-6xl font-medium tabular-nums">{average.toFixed(1)}</p>
+            <p className="font-display text-6xl tabular-nums">{average.toFixed(1)}</p>
             <Stars rating={average} size="md" className="mt-2" />
             <p className="mt-2 text-sm text-muted">
               Based on {count} {count === 1 ? "review" : "reviews"}
@@ -94,9 +93,9 @@ async function Reviews({ product }: { product: ProductDetail }) {
               {breakdown.map((row) => (
                 <li key={row.stars} className="flex items-center gap-3 text-sm tabular-nums">
                   <span className="w-12 shrink-0 text-muted">{row.stars} star</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-2">
+                  <span className="h-2 flex-1 overflow-hidden rounded-sm bg-surface-2">
                     <span
-                      className="block h-full rounded-full bg-accent"
+                      className="block h-full bg-teak"
                       style={{ width: `${(row.count / count) * 100}%` }}
                     />
                   </span>
@@ -192,16 +191,16 @@ async function ProductContent({ params }: { params: Props["params"] }) {
 
       <div className="container-page pt-8 sm:pt-10">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
             <li><Link href="/" className="hover:text-ink">Home</Link></li>
-            <li className="flex items-center gap-1.5">
-              <ChevronRight className="size-3.5" aria-hidden />
-              <Link href="/shop" className="hover:text-ink">Shop</Link>
+            <li className="flex items-center gap-2">
+              <span aria-hidden className="text-line">/</span>
+              <Link href="/shop" className="hover:text-ink hover:underline">Shop</Link>
             </li>
             {category && (
-              <li className="flex items-center gap-1.5">
-                <ChevronRight className="size-3.5" aria-hidden />
-                <Link href={`/shop?category=${category.slug}`} className="hover:text-ink">
+              <li className="flex items-center gap-2">
+                <span aria-hidden className="text-line">/</span>
+                <Link href={`/shop?category=${category.slug}`} className="hover:text-ink hover:underline">
                   {category.label}
                 </Link>
               </li>
@@ -219,8 +218,7 @@ async function ProductContent({ params }: { params: Props["params"] }) {
           </div>
 
           <div>
-            {product.brand && <p className="eyebrow">{product.brand}</p>}
-            <h1 className="mt-3 font-display text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
+            <h1 className="text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.06]">
               {product.name}
             </h1>
 
@@ -235,30 +233,29 @@ async function ProductContent({ params }: { params: Props["params"] }) {
             )}
 
             <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 tabular-nums">
-              <span className="font-display text-4xl font-medium">{formatPrice(product.price)}</span>
+              <span className="text-3xl font-bold text-teak">{formatPrice(product.price)}</span>
               {product.originalPrice && (
                 <>
                   <span className="text-lg text-muted line-through">
+                    <span className="sr-only">was </span>
                     {formatPrice(product.originalPrice)}
                   </span>
-                  <span className="rounded-full bg-sage/15 px-3 py-1 text-sm font-semibold text-sage">
-                    Save {saving}%
-                  </span>
+                  <span className="text-[0.9375rem] font-semibold text-sage">You save {saving}%</span>
                 </>
               )}
             </p>
             <p className="mt-1 text-sm text-muted">Price excludes 18% GST, added at checkout.</p>
 
             {product.shortDescription && (
-              <p className="mt-6 text-lg leading-relaxed text-muted">{product.shortDescription}</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{product.shortDescription}</p>
             )}
 
             {product.colors.length > 0 && (
               <div className="mt-6">
-                <p className="text-sm font-medium">Finish</p>
+                <p className="text-sm font-semibold">Finish</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {product.colors.map((color) => (
-                    <li key={color} className="rounded-full border border-line px-4 py-1.5 text-sm">
+                    <li key={color} className="rounded-sm border-[1.5px] border-line px-3 py-1.5 text-sm">
                       {color}
                     </li>
                   ))}
@@ -273,20 +270,29 @@ async function ProductContent({ params }: { params: Props["params"] }) {
             {product.modelUrl && (
               <Link
                 href={`/ar/live?product=${product.slug}`}
-                className="mt-4 flex items-center gap-3 rounded-2xl bg-inverse px-5 py-4 text-inverse-ink transition-opacity hover:opacity-90"
+                className="mt-4 flex items-center gap-3 rounded bg-indigo px-5 py-4 text-on-indigo transition-opacity hover:opacity-95"
               >
                 <ScanLine className="size-5 shrink-0" aria-hidden />
-                <span className="text-sm">
-                  <span className="font-medium">See it in your room.</span>{" "}
-                  <span className="text-inverse-muted">Open on your phone to place it with AR.</span>
+                <span className="text-[0.9375rem]">
+                  <span className="font-semibold">Place it in your room.</span>{" "}
+                  <span className="text-on-indigo/75">Open this page on your phone to see it at real size.</span>
                 </span>
                 <ChevronRight className="ml-auto size-4 shrink-0" aria-hidden />
               </Link>
             )}
 
+            {product.dimensions && (
+              <div className="mt-8">
+                <h2 className="font-sans text-[0.9375rem] font-bold tracking-normal">Will it fit?</h2>
+                <div className="mt-3">
+                  <SizeDiagram name={product.name} dimensions={product.dimensions} />
+                </div>
+              </div>
+            )}
+
             <ul className="mt-8 grid gap-4 border-t border-line pt-8 text-sm sm:grid-cols-3">
               <li className="flex items-start gap-3">
-                <Truck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+                <Truck className="mt-0.5 size-5 shrink-0 text-teak" aria-hidden />
                 <span>
                   {product.price >= FREE_SHIPPING_FROM
                     ? "Free delivery on this piece"
@@ -294,11 +300,11 @@ async function ProductContent({ params }: { params: Props["params"] }) {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <PackageCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+                <PackageCheck className="mt-0.5 size-5 shrink-0 text-teak" aria-hidden />
                 <span>Arrives in 7 to 14 business days</span>
               </li>
               <li className="flex items-start gap-3">
-                <RotateCcw className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
+                <RotateCcw className="mt-0.5 size-5 shrink-0 text-teak" aria-hidden />
                 <span>7-day returns on unused items</span>
               </li>
             </ul>
@@ -352,10 +358,10 @@ async function ProductContent({ params }: { params: Props["params"] }) {
 
       {related.length > 0 && (
         <section className="container-page mt-24">
-          <h2 className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-            You may also like
+          <h2 className="text-[clamp(2rem,3.4vw,2.75rem)]">
+            {category ? `More ${category.label.toLowerCase()}` : "You may also like"}
           </h2>
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-7">
             {related.map((item) => (
               <ProductCard
                 key={item.id}
@@ -373,13 +379,13 @@ async function ProductContent({ params }: { params: Props["params"] }) {
 function ProductSkeleton() {
   return (
     <div className="container-page grid gap-10 pt-16 lg:grid-cols-2 lg:gap-16">
-      <div className="aspect-square animate-pulse rounded-panel bg-surface-2" />
+      <div className="aspect-square animate-pulse rounded bg-surface-2" />
       <div className="space-y-5">
         <div className="h-4 w-32 animate-pulse rounded bg-surface-2" />
         <div className="h-12 w-4/5 animate-pulse rounded bg-surface-2" />
         <div className="h-10 w-40 animate-pulse rounded bg-surface-2" />
         <div className="h-24 animate-pulse rounded bg-surface-2" />
-        <div className="h-12 w-64 animate-pulse rounded-full bg-surface-2" />
+        <div className="h-12 w-64 animate-pulse rounded bg-surface-2" />
       </div>
     </div>
   );

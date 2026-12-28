@@ -1,143 +1,140 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, HelpCircle, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { OpeningHours } from "@/components/contact/opening-hours";
-import { PageHeader } from "@/components/layout/page-header";
-import { Reveal } from "@/components/motion/reveal";
-import { delay } from "@/lib/motion";
-import { getSettings } from "@/lib/data/content";
+import { getFaq, getSettings } from "@/lib/data/content";
+import { assetUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Contact us",
   description: "Questions about an order, custom furniture or choosing the right piece? Send us a message or call our team in Ahmedabad.",
 };
 
-/** A quiet architectural street plan with a pulsing pin, drawn in SVG. */
-function StreetPlan() {
-  return (
-    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
-      <rect width="400" height="220" fill="var(--surface-2)" />
-      <g stroke="var(--line)" strokeWidth="10" fill="none" strokeLinecap="square">
-        <path d="M-10 70H410M-10 160H410M90 -10V230M250 -10V230M330 -10L180 230" />
-      </g>
-      <g stroke="var(--line)" strokeWidth="3" fill="none" opacity="0.7">
-        <path d="M-10 115H410M170 -10V230M40 -10V230" />
-      </g>
-      <g fill="var(--surface)">
-        <rect x="104" y="84" width="54" height="62" rx="4" />
-        <rect x="186" y="84" width="54" height="24" rx="4" />
-        <rect x="264" y="174" width="70" height="40" rx="4" />
-        <rect x="8" y="8" width="72" height="52" rx="4" />
-      </g>
-      <g transform="translate(213 128)">
-        <circle r="22" fill="var(--accent)" opacity="0.18" className="ping-soft" style={{ transformOrigin: "0 0", transformBox: "fill-box" }} />
-        <path d="M0 0c-9-12-13-19-13-25a13 13 0 1 1 26 0c0 6-4 13-13 25z" fill="var(--accent)" />
-        <circle cy="-25" r="4.5" fill="var(--bg)" />
-      </g>
-    </svg>
-  );
-}
+const steps = [
+  "You send the message from this page.",
+  "Someone from our team in Ahmedabad reads it.",
+  "We reply by email, usually within one working day.",
+];
 
 export default async function ContactPage() {
-  const settings = await getSettings();
+  const [settings, faq] = await Promise.all([getSettings(), getFaq()]);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address)}`;
-  const channels = [
-    { icon: Phone, label: "Call us", value: settings.phone, note: "Mon–Sat, during opening hours", href: `tel:${settings.phone.replace(/\s/g, "")}` },
-    { icon: Mail, label: "Email", value: settings.email, note: "Replies within one working day", href: `mailto:${settings.email}` },
-    { icon: MapPin, label: "Visit the showroom", value: settings.address, note: "Open in Google Maps", href: mapsUrl, external: true },
+  const whatsapp = settings.whatsapp.replace(/[^0-9]/g, "");
+  const directory = [
+    { label: "Call", value: settings.phone, href: `tel:${settings.phone.replace(/\s/g, "")}`, note: "Monday to Saturday, during showroom hours" },
+    ...(whatsapp ? [{ label: "WhatsApp", value: settings.whatsapp, href: `https://wa.me/${whatsapp}`, note: "Send photos of your room" }] : []),
+    { label: "Email", value: settings.email, href: `mailto:${settings.email}`, note: "Replies within one working day" },
   ];
+  const questions = faq.flatMap((g) => g.items).slice(0, 4);
 
   return (
     <>
-      <PageHeader
-        eyebrow="Get in touch"
-        title={<>Let&apos;s talk about <em className="text-gradient">your home</em></>}
-        description="Questions about an order, a custom piece or what will suit your room. We usually reply within one working day."
-        crumbs={[{ label: "Contact" }]}
-      />
+      {/* 1. Reach us: a directory on cotton, the showroom on indigo with a picture of it. */}
+      <section className="border-b border-line lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="px-5 pt-10 pb-12 sm:px-8 sm:pt-14 lg:pr-14 lg:pb-16 lg:pl-[max(4rem,calc((100vw-84rem)/2+4rem))]">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex items-center gap-2 text-sm text-muted">
+              <li><Link href="/" className="hover:text-ink hover:underline">Home</Link></li>
+              <li aria-hidden className="text-line">/</li>
+              <li aria-current="page" className="text-ink">Contact</li>
+            </ol>
+          </nav>
+          <h1 className="mt-6 max-w-[14ch] text-[clamp(2.5rem,5vw,4rem)] leading-[1.04]">Talk to the workshop.</h1>
+          <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">
+            About an order, a custom piece, or whether something will fit your room. A real person answers.
+          </p>
 
-      {/* Three ways to reach us: cards fill with colour from below on hover. */}
-      <section className="container-page" aria-label="Ways to reach us">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {channels.map(({ icon: Icon, label, value, note, href, external }, i) => (
-            <li key={label} className="enter-rise" style={delay(450 + i * 110)}>
-              <a
-                href={href}
-                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group relative flex h-full flex-col overflow-hidden rounded-panel bg-surface p-7 ring-1 ring-line transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow)]"
-              >
-                <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
-                <span className="relative flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-surface-2 text-accent transition-colors duration-500 group-hover:bg-bg/10">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-5 text-muted transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-bg"
-                  />
-                </span>
-                <span className="relative mt-10 text-sm text-muted transition-colors duration-500 group-hover:text-bg/60">{label}</span>
-                <span className="relative mt-1 text-lg font-semibold break-all transition-colors duration-500 group-hover:text-bg">{value}</span>
-                <span className="relative mt-3 text-xs text-muted transition-colors duration-500 group-hover:text-bg/60">{note}</span>
+          <dl className="mt-10 divide-y divide-line border-y border-line">
+            {directory.map((row) => (
+              <div key={row.label} className="grid gap-1 py-5 sm:grid-cols-[7rem_1fr] sm:gap-6">
+                <dt className="pt-1.5 text-[0.9375rem] font-semibold text-teak">{row.label}</dt>
+                <dd>
+                  <a
+                    href={row.href}
+                    {...(row.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] [overflow-wrap:anywhere] hover:text-accent hover:underline hover:decoration-1 hover:underline-offset-4"
+                  >
+                    {row.value.includes("@") ? (
+                      <>
+                        {row.value.split("@")[0]}@<wbr />
+                        {row.value.split("@").slice(1).join("@")}
+                      </>
+                    ) : (
+                      row.value
+                    )}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">{row.note}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="flex flex-col bg-indigo text-on-indigo">
+          <div className="relative aspect-[16/9] lg:aspect-auto lg:flex-1">
+            <Image
+              src={assetUrl("image/rooms/dining.svg")!}
+              alt="Illustration of our showroom: a teak dining table and chairs in front of a jaali screen"
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="grid gap-8 px-6 pt-8 pb-10 sm:grid-cols-2 sm:px-10 lg:pr-[max(2.5rem,calc((100vw-84rem)/2+4rem))]">
+            <div>
+              <h2 className="text-2xl">The showroom</h2>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-on-indigo/80">{settings.address}</p>
+              <a href={mapsUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block text-[0.9375rem] font-semibold underline underline-offset-4 hover:decoration-2">
+                Get directions
               </a>
-            </li>
-          ))}
-        </ul>
+            </div>
+            <OpeningHours />
+          </div>
+        </div>
       </section>
 
-      <div className="container-page mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
-        <section aria-labelledby="message-heading" className="enter-rise relative rounded-panel bg-surface p-6 ring-1 ring-line sm:p-10" style={delay(700)}>
-          <div className="pointer-events-none absolute -top-px right-10 left-10 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
-          <p className="eyebrow">Write to us</p>
-          <h2 id="message-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Send a message</h2>
-          <p className="mt-2 text-muted">Tell us what you&apos;re looking for. The more detail, the better we can help.</p>
-          <div className="mt-8">
-            <ContactForm />
+      {/* 2. The message form, with what happens after it is sent. */}
+      <section className="container-page mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16" aria-labelledby="message-heading">
+        <div>
+          <h2 id="message-heading" className="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.08]">Send us a message</h2>
+          <p className="mt-3 text-muted">The more you tell us about the room or the order, the better we can help.</p>
+          <ol className="mt-8 space-y-4">
+            {steps.map((step, i) => (
+              <li key={step} className="grid grid-cols-[2rem_1fr] text-[0.9375rem]">
+                <span className="font-display text-xl leading-none text-teak">{i + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="rounded border border-line bg-surface p-6 sm:p-10">
+          <ContactForm />
+        </div>
+      </section>
+
+      {/* 3. Questions people ask most, straight from the FAQ. */}
+      {questions.length > 0 && (
+        <section className="container-page mt-16 lg:mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-[clamp(2rem,3.4vw,2.75rem)]">Asked often</h2>
+            <Link href="/faq" className="text-[0.9375rem] font-semibold text-accent underline underline-offset-4 hover:decoration-2">
+              All questions and answers
+            </Link>
+          </div>
+          <div className="mt-6 border-t border-line">
+            {questions.map((item) => (
+              <details key={item.q} className="group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span aria-hidden className="text-2xl leading-none font-normal text-teak transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-3xl pb-6 leading-relaxed text-muted">{item.a}</p>
+              </details>
+            ))}
           </div>
         </section>
-
-        <aside className="space-y-5">
-          <Reveal delay={0.1}>
-            <OpeningHours />
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group block overflow-hidden rounded-panel bg-surface ring-1 ring-line"
-            >
-              <div className="aspect-[2/1] overflow-hidden">
-                <div className="h-full transition-transform duration-[1.2s] ease-out group-hover:scale-110">
-                  <StreetPlan />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-4 p-5">
-                <div>
-                  <p className="font-semibold">{settings.address}</p>
-                  <p className="text-sm text-muted">Get directions</p>
-                </div>
-                <ArrowUpRight aria-hidden className="size-5 text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
-              </div>
-            </a>
-          </Reveal>
-
-          <Reveal delay={0.3}>
-            <Link href="/faq" className="group flex items-center gap-4 rounded-panel bg-surface-2 p-5 transition-colors duration-500 hover:bg-surface">
-              <span className="grid size-11 place-items-center rounded-2xl bg-surface text-accent transition-transform duration-500 group-hover:rotate-12">
-                <HelpCircle className="size-5" aria-hidden />
-              </span>
-              <span className="flex-1">
-                <span className="block font-semibold">Quick answer?</span>
-                <span className="block text-sm text-muted">Delivery, returns and care are covered in our FAQ.</span>
-              </span>
-              <ArrowUpRight aria-hidden className="size-5 text-muted transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
-          </Reveal>
-        </aside>
-      </div>
+      )}
     </>
   );
 }

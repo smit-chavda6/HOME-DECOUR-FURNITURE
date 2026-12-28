@@ -1,9 +1,9 @@
 /**
- * Writes the window-mark app icons: app/icon.svg, plus PNGs rendered with
+ * Writes the h-chair app icons: app/icon.svg, plus PNGs rendered with
  * headless Chrome (app/apple-icon.png, public/icon-192.png, public/icon-512.png).
  *
  * Run: node scripts/brand/icons.mjs
- * favicon.ico is made from public/icon-512.png (rounded, 16/32/48 px) with Pillow.
+ * favicon.ico (16/32/48 px) is made from a large render of icon.svg with Pillow.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
@@ -12,20 +12,20 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-// Same geometry as MARK in src/components/layout/logo-mark.tsx.
-const frame = "M12 7h24a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z";
-const mullions = "M24 7v34M7 24h34";
-const pane = "M11.5 11.5h10v10h-10z";
+// Same geometry as MARK in src/components/layout/logo-mark.tsx: an h that is also a chair.
+const frame = "M11.5 5H15a1.5 1.5 0 0 1 1.5 1.5V25H37a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 37 43h-3.5a1.5 1.5 0 0 1-1.5-1.5v-10H16.5v10A1.5 1.5 0 0 1 15 43h-3.5a1.5 1.5 0 0 1-1.5-1.5v-35A1.5 1.5 0 0 1 11.5 5z";
+const cushion = "M20.5 18.5H36a2.5 2.5 0 0 1 0 5H20.5a2.5 2.5 0 0 1 0-5z";
 
-// rx 0 for maskable/apple icons (the OS rounds them), 11 for the favicon.
-const icon = (rx) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cf9e"/><stop offset="1" stop-color="#e3a56f"/></linearGradient></defs><rect width="48" height="48" rx="${rx}" fill="#0c0a09"/><g transform="translate(24 24) scale(0.68) translate(-24 -24)" fill="none"><path d="${pane}" fill="url(#s)"/><path d="${frame}" stroke="#f5f0e8" stroke-width="3.4"/><path d="${mullions}" stroke="#f5f0e8" stroke-width="2.7"/></g></svg>`;
+// Cotton tile, the mark centred on it. rx 0 for maskable/apple icons (the OS rounds them), 11 for the favicon.
+// The favicon draws the mark larger, because it is seen at 16 px; the others keep the maskable safe area.
+const icon = (rx, scale) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="${rx}" fill="#eeeae0"/><g transform="translate(24 24) scale(${scale}) translate(-24.25 -24)"><path d="${frame}" fill="#1e2b5c"/><path d="${cushion}" fill="#7a4a26"/></g></svg>`;
 
-writeFileSync(path.join(root, "src/app/icon.svg"), icon(11));
+writeFileSync(path.join(root, "src/app/icon.svg"), icon(11, 0.92));
 
 const chrome = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const tmp = mkdtempSync(path.join(tmpdir(), "hd-icons-"));
 const src = path.join(tmp, "icon.svg");
-writeFileSync(src, icon(0));
+writeFileSync(src, icon(0, 0.72));
 for (const [out, size] of [["src/app/apple-icon.png", 180], ["public/icon-192.png", 192], ["public/icon-512.png", 512]]) {
   const html = path.join(tmp, `i${size}.html`);
   writeFileSync(html, `<html><body style="margin:0"><img src="icon.svg" width="${size}" height="${size}" style="display:block"></body></html>`);

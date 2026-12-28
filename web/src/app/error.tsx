@@ -13,7 +13,6 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
 
   return (
     <section className="container-page flex flex-col items-center py-28 text-center lg:py-40">
-      <p className="eyebrow">Something went wrong</p>
       <h1 className="mt-4 font-display text-4xl font-medium tracking-tight sm:text-5xl">We could not load this page</h1>
       <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
         This is usually temporary. Please try again in a moment.

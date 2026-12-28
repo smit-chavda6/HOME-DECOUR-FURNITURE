@@ -11,7 +11,7 @@ export default function RegisterPage() {
   return (
     <AuthShell
       mode="register"
-      title={<>Create your <em className="text-gradient">account</em></>}
+      title={<>Create your account</>}
       description="It takes a minute. You can add your delivery address at checkout."
     >
       <RegisterForm />

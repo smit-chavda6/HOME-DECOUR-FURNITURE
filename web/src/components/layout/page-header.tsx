@@ -1,13 +1,11 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { delay } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };
 
 type PageHeaderProps = {
-  /** Plain text, or JSX to include an italic <em> accent word. */
   title: React.ReactNode;
+  /** Kept for older callers; not shown. Labels above headings are not part of this design. */
   eyebrow?: string;
   description?: string;
   crumbs?: Crumb[];
@@ -15,73 +13,44 @@ type PageHeaderProps = {
   children?: React.ReactNode;
 };
 
-/**
- * The heading block at the top of every inner page, lit by a soft spotlight.
- * Each part enters in turn: crumbs, eyebrow, the title rising out of a mask,
- * then the description and a hairline drawing across.
- */
-export function PageHeader({
-  title,
-  eyebrow,
-  description,
-  crumbs,
-  align = "left",
-  children,
-}: PageHeaderProps) {
+/** The heading block at the top of every inner page: crumbs, title, one sentence, a rule. */
+export function PageHeader({ title, description, crumbs, align = "left", children }: PageHeaderProps) {
   return (
-    <header className="relative isolate overflow-hidden">
-      <div className="spotlight pointer-events-none absolute inset-0 -z-10 [--x:75%] [--y:-10%]" />
-      <div className={cn("container-page pt-14 pb-12 sm:pt-20 lg:pt-24", align === "center" && "text-center")}>
-        {crumbs && (
-          <nav aria-label="Breadcrumb" className="enter-rise mb-8">
-            <ol className={cn("flex flex-wrap items-center gap-1.5 text-sm text-muted", align === "center" && "justify-center")}>
-              <li>
-                <Link href="/" className="hover:text-ink">Home</Link>
+    <header className={cn("container-page pt-10 sm:pt-14", align === "center" && "text-center")}>
+      {crumbs && (
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className={cn("flex flex-wrap items-center gap-2 text-sm text-muted", align === "center" && "justify-center")}>
+            <li>
+              <Link href="/" className="hover:text-ink hover:underline">Home</Link>
+            </li>
+            {crumbs.map((crumb) => (
+              <li key={crumb.label} className="flex items-center gap-2">
+                <span aria-hidden className="text-line">/</span>
+                {crumb.href ? (
+                  <Link href={crumb.href} className="hover:text-ink hover:underline">{crumb.label}</Link>
+                ) : (
+                  <span aria-current="page" className="text-ink">{crumb.label}</span>
+                )}
               </li>
-              {crumbs.map((crumb) => (
-                <li key={crumb.label} className="flex items-center gap-1.5">
-                  <ChevronRight className="size-3.5 opacity-50" aria-hidden />
-                  {crumb.href ? (
-                    <Link href={crumb.href} className="hover:text-ink">{crumb.label}</Link>
-                  ) : (
-                    <span aria-current="page" className="text-ink">{crumb.label}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <h1
+        className={cn(
+          "text-[clamp(2.5rem,5vw,4rem)] leading-[1.04]",
+          align === "center" && "mx-auto max-w-4xl",
         )}
-
-        {eyebrow && (
-          <p className="eyebrow enter-rise" style={delay(80)}>
-            {eyebrow}
-          </p>
-        )}
-        <h1
-          style={delay(160)}
-          className={cn(
-            "enter-mask text-5xl leading-[0.95] font-semibold sm:text-6xl lg:text-7xl",
-            eyebrow && "mt-5",
-            align === "center" && "mx-auto max-w-4xl",
-          )}
-        >
-          {title}
-        </h1>
-        {description && (
-          <p
-            style={delay(320)}
-            className={cn("enter-rise mt-6 max-w-2xl text-lg leading-relaxed text-muted", align === "center" && "mx-auto")}
-          >
-            {description}
-          </p>
-        )}
-        {children && (
-          <div className="enter-rise" style={delay(420)}>
-            {children}
-          </div>
-        )}
-        <div aria-hidden className="enter-draw mt-12 h-px bg-line" style={delay(380)} />
-      </div>
+      >
+        {title}
+      </h1>
+      {description && (
+        <p className={cn("mt-4 max-w-2xl text-lg leading-relaxed text-muted", align === "center" && "mx-auto")}>
+          {description}
+        </p>
+      )}
+      {children}
+      <div aria-hidden className="mt-10 mb-10 h-px bg-line" />
     </header>
   );
 }

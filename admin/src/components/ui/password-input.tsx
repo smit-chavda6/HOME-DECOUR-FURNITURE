@@ -17,7 +17,7 @@ export function PasswordInput({ className, ...props }: React.ComponentProps<type
         onClick={() => setShown((s) => !s)}
         aria-label={shown ? "Hide password" : "Show password"}
         aria-pressed={shown}
-        className="absolute inset-y-0 right-1 grid w-10 place-items-center rounded-lg text-muted transition-colors hover:text-ink"
+        className="absolute inset-y-0 right-1 grid w-10 place-items-center rounded text-muted transition-colors hover:text-ink"
       >
         {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
       </button>

@@ -29,7 +29,7 @@ export default async function FaqPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHeader
         eyebrow="Help centre"
-        title={<>Questions, <em className="text-gradient">answered</em></>}
+        title={<>Questions, answered</>}
         description="Delivery, returns, payment, custom pieces and the AR preview. Can't find what you need? We're a message away."
         crumbs={[{ label: "FAQ" }]}
       />
@@ -55,7 +55,7 @@ export default async function FaqPage() {
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-panel bg-inverse p-7 text-inverse-ink">
+          <div className="rounded bg-inverse p-7 text-inverse-ink">
             <h2 className="font-display text-2xl">Still need help?</h2>
             <p className="mt-3 text-sm leading-relaxed text-inverse-muted">
               Our team helps with choosing pieces, custom requests and anything after you buy.

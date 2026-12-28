@@ -41,7 +41,7 @@ async function BlogPostContent({ params }: { params: PageProps<"/blog/[slug]">["
         <p className="mt-5 text-xl leading-relaxed text-muted">{post.excerpt}</p>
       </div>
 
-      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-panel bg-surface-2">
+      <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded bg-surface-2">
         <Image src={assetUrl(post.image)!} alt="" fill preload sizes="(min-width: 1024px) 64rem, 100vw" className="object-cover" />
       </div>
 
@@ -69,7 +69,7 @@ function ArticleSkeleton() {
         <div className="h-12 w-3/4 animate-pulse rounded bg-surface-2" />
         <div className="h-6 w-full animate-pulse rounded bg-surface-2" />
       </div>
-      <div className="mx-auto mt-10 aspect-[16/9] max-w-5xl animate-pulse rounded-panel bg-surface-2" />
+      <div className="mx-auto mt-10 aspect-[16/9] max-w-5xl animate-pulse rounded bg-surface-2" />
     </div>
   );
 }

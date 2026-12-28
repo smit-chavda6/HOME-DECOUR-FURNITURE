@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { buttonStyles } from "@/components/ui/button";
 import { getSettings } from "@/lib/data/content";
+import { Logo } from "./header";
 import { categories } from "@/lib/site";
 
 const columns = [
@@ -13,11 +12,11 @@ const columns = [
     ],
   },
   {
-    title: "Experience",
+    title: "In your room",
     links: [
-      { label: "AR Studio", href: "/ar" },
-      { label: "Live AR room", href: "/ar/live" },
-      { label: "Wishlist", href: "/wishlist" },
+      { label: "Pieces you can place", href: "/ar" },
+      { label: "Open the AR room", href: "/ar/live" },
+      { label: "Saved pieces", href: "/wishlist" },
       { label: "Your account", href: "/account" },
     ],
   },
@@ -42,51 +41,33 @@ export async function Footer() {
     { label: "WhatsApp", href: settings.whatsapp ? `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, "")}` : "" },
   ].filter((s) => s.href);
   return (
-    <footer className="relative mt-32 overflow-hidden border-t border-line">
-      <div className="spotlight pointer-events-none absolute inset-0 opacity-70 [--x:50%] [--y:100%]" />
-
-      <div className="relative container-page pt-20 pb-10">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-line pb-14 lg:flex-row lg:items-end">
-          <h2 className="max-w-2xl text-4xl leading-[1.05] font-semibold sm:text-6xl">
-            Make your home feel <em className="text-gradient">unmistakably</em> yours.
-          </h2>
-          <Link href="/shop" className={buttonStyles({ size: "lg" })}>
-            Explore the collection
-            <ArrowUpRight aria-hidden />
-          </Link>
-        </div>
-
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="mt-24 border-t border-line bg-surface lg:mt-32">
+      <div className="container-page pt-14 pb-8 lg:pt-16">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">
-              Furniture made for modern living since 2014. Preview every piece in 3D and place it in
-              your own room before you buy.
+            <Logo />
+            <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-muted">
+              Furniture from our Ahmedabad workshop since 2014. Place any piece in your own room before you buy.
             </p>
-            <ul className="mt-8 space-y-3 text-sm">
-              <li className="flex items-center gap-3">
-                <MapPin className="size-4 text-accent" aria-hidden />
-                {settings.address}
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="size-4 text-accent" aria-hidden />
-                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-accent">
+            <address className="mt-6 space-y-1.5 text-[0.9375rem] not-italic">
+              <p>{settings.address}</p>
+              <p>
+                <a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-accent hover:underline">
                   {settings.phone}
                 </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="size-4 text-accent" aria-hidden />
-                <a href={`mailto:${settings.email}`} className="break-all hover:text-accent">
+              </p>
+              <p>
+                <a href={`mailto:${settings.email}`} className="break-all hover:text-accent hover:underline">
                   {settings.email}
                 </a>
-              </li>
-            </ul>
+              </p>
+            </address>
             {social.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] font-semibold">
                 {social.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1 text-xs hover:border-accent hover:text-accent">
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
                       {s.label}
-                      <ArrowUpRight className="size-3" aria-hidden />
                     </a>
                   </li>
                 ))}
@@ -96,11 +77,11 @@ export async function Footer() {
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-xs font-semibold tracking-[0.2em] text-muted uppercase">{column.title}</h3>
-              <ul className="mt-5 space-y-3">
+              <h2 className="font-sans text-[0.9375rem] font-bold tracking-normal">{column.title}</h2>
+              <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm transition-colors hover:text-accent">
+                    <Link href={link.href} className="text-[0.9375rem] text-ink/85 hover:text-accent hover:underline">
                       {link.label}
                     </Link>
                   </li>
@@ -110,19 +91,11 @@ export async function Footer() {
           ))}
         </div>
 
-        {/* Oversized wordmark, fading into the page. */}
-        <p
-          aria-hidden
-          className="pointer-events-none -mb-6 bg-gradient-to-b from-ink/25 to-transparent bg-clip-text text-center text-[17vw] leading-none font-semibold tracking-[-0.07em] text-transparent select-none lg:-mb-10"
-        >
-          Home Decor
-        </p>
-
-        <div className="relative flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {settings.name}. Crafted in Ahmedabad.</p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 {settings.name}. Made in Ahmedabad.</p>
           <ul className="flex gap-6">
-            <li><Link href="/privacy" className="hover:text-ink">Privacy</Link></li>
-            <li><Link href="/terms" className="hover:text-ink">Terms</Link></li>
+            <li><Link href="/privacy" className="hover:text-ink hover:underline">Privacy</Link></li>
+            <li><Link href="/terms" className="hover:text-ink hover:underline">Terms</Link></li>
           </ul>
         </div>
       </div>

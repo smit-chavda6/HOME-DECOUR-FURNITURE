@@ -1,7 +1,7 @@
 /**
- * The shop's room as an architect's line drawing (the same scene as the
- * shop's intro loader). Lines draw themselves, then the window and lamp
- * light up, all with CSS so it costs no JavaScript.
+ * A living room as a line drawing, the same idea as the shop's hero: cotton
+ * line on indigo (tone "dark") or ink on cotton (tone "light"), with the
+ * sofa's width measured underneath. The lines draw themselves once, in CSS.
  */
 function rr(x: number, y: number, w: number, h: number, r: number) {
   return `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
@@ -33,71 +33,31 @@ const LINES = [
   "M781 342c2-34 8-58 20-78-2 34-7 58-14 78",
 ];
 const DIMENSIONS = ["M286 430H666", "M286 422V438M666 422V438", "M70 64V364", "M62 64H78M62 364H78"];
-const BEAMS = ["M152 64L264 64L560 392L380 392Z", "M96 214L152 214L330 392L240 392Z", "M208 214L264 214L640 392L520 392Z"];
 
 export function RoomDrawing({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  // Lines in cream on dark grounds, in near-black ink on light ones.
-  const ink = tone === "light" ? "#2b2a27" : "#efe4d2";
-  const dim = tone === "light" ? "#c2410c" : "#e3a56f";
-  const delay = (s: number) => ({ animationDelay: `${s}s` });
+  const ink = tone === "light" ? "#14161c" : "#eeeae0";
+  const teak = "#7a4a26";
   return (
     <svg viewBox="0 0 800 480" className={className} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <defs>
-        <linearGradient id="rd-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fbe9cc" />
-          <stop offset="1" stopColor="#e9a46a" />
-        </linearGradient>
-        <linearGradient id="rd-beam" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6d3a0" stopOpacity="0.3" />
-          <stop offset="1" stopColor="#f6d3a0" stopOpacity="0" />
-        </linearGradient>
-        <radialGradient id="rd-sun" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#f3c58d" stopOpacity="0.45" />
-          <stop offset="1" stopColor="#f3c58d" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="rd-lamp" cx="0.5" cy="0" r="0.9">
-          <stop offset="0" stopColor="#ffe3b5" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#ffe3b5" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <ellipse cx="180" cy="214" rx="260" ry="220" fill="url(#rd-sun)" className="fade-in" style={delay(1.6)} />
-      {[0, 1, 2].flatMap((c) =>
-        [0, 1].map((r) => (
-          <rect
-            key={`${c}${r}`}
-            x={98 + c * 56}
-            y={66 + r * 150}
-            width={52}
-            height={146}
-            fill="url(#rd-sky)"
-            className="fade-in"
-            style={delay(1.5 + (c + r) * 0.1)}
-          />
-        )),
-      )}
-      {BEAMS.map((d, i) => (
-        <path key={d} d={d} fill="url(#rd-beam)" className="fade-in" style={delay(1.8 + i * 0.15)} />
-      ))}
-      <path d="M574 138L540 392H670L634 138Z" fill="url(#rd-lamp)" className="fade-in" style={delay(2.1)} />
-
+      {/* window panes and the sofa, filled flat */}
+      <g fill={ink} fillOpacity={0.08}>
+        <rect x={98} y={66} width={52} height={146} />
+        <rect x={210} y={66} width={52} height={146} />
+      </g>
+      <path d="M306 330h340v52H306z" fill={teak} />
       <g stroke={ink} strokeWidth={1.6} strokeOpacity={0.9}>
         {LINES.map((d, i) => (
-          <path key={i} d={d} pathLength={1} className="draw-line" style={delay(i * 0.05)} />
+          <path key={i} d={d} pathLength={1} className="draw-line" style={{ animationDelay: `${i * 0.04}s` }} />
         ))}
       </g>
-      <g stroke={dim} strokeWidth={1.2}>
-        {DIMENSIONS.map((d, i) => (
-          <path key={d} d={d} pathLength={1} className="draw-line" style={delay(1 + i * 0.1)} />
+      <g stroke={ink} strokeOpacity={0.6} strokeWidth={1.2}>
+        {DIMENSIONS.map((d) => (
+          <path key={d} d={d} pathLength={1} className="draw-line" style={{ animationDelay: "0.9s" }} />
         ))}
       </g>
-      <g fill={dim} fontFamily="var(--font-mono-face), monospace" fontSize="11" letterSpacing="2">
-        <text x="476" y="456" textAnchor="middle" className="fade-in" style={delay(1.5)}>
-          W 220 CM
-        </text>
-        <text x="54" y="214" textAnchor="middle" transform="rotate(-90 54 214)" className="fade-in" style={delay(1.6)}>
-          H 240 CM
-        </text>
+      <g fill={ink} fillOpacity={0.8} fontFamily="var(--font-body), sans-serif" fontSize="14" fontWeight="600">
+        <text x="476" y="458" textAnchor="middle">220 cm wide</text>
+        <text x="54" y="214" textAnchor="middle" transform="rotate(-90 54 214)">240 cm high</text>
       </g>
     </svg>
   );

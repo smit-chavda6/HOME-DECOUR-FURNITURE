@@ -22,11 +22,14 @@ export function siteUrl() {
   return url.replace(/\/+$/, "");
 }
 
+/** Header links: the five rooms of the catalogue, then the AR room. */
 export const mainNav = [
-  { label: "Shop", href: "/shop" },
-  { label: "AR Studio", href: "/ar" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Sofas", href: "/shop?category=sofa" },
+  { label: "Chairs", href: "/shop?category=chair" },
+  { label: "Tables", href: "/shop?category=table" },
+  { label: "Beds", href: "/shop?category=bed" },
+  { label: "Office", href: "/shop?category=office" },
+  { label: "Try in your room", href: "/ar" },
 ] as const;
 
 /** Categories that exist in the product database, in display order. */

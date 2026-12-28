@@ -42,7 +42,7 @@ export async function getPostRows(): Promise<PostRow[]> {
     title: d.title,
     excerpt: d.excerpt ?? "",
     image: d.image ?? "",
-    words: (d.body ?? "").split(/s+/).filter(Boolean).length,
+    words: (d.body ?? "").split(/\s+/).filter(Boolean).length,
     status: d.status,
     publishedAt: new Date(d.published_at ?? Date.now()).toISOString(),
     updatedAt: new Date(d.updated_at ?? Date.now()).toISOString(),

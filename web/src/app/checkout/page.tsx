@@ -21,14 +21,14 @@ export default function CheckoutPage() {
       <PageHeader
         title={
           <>
-            Almost <em className="text-gradient">yours</em>.
+            Checkout
           </>
         }
         description="Three quick steps. Prices are confirmed on our side before anything is charged."
         crumbs={[{ label: "Checkout" }]}
       />
       <div className="container-page">
-        <Suspense fallback={<div className="h-[32rem] animate-pulse rounded-panel bg-surface" />}>
+        <Suspense fallback={<div className="h-[32rem] animate-pulse rounded bg-surface" />}>
           <CheckoutContent />
         </Suspense>
       </div>

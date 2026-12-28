@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Box, ChevronLeft, ChevronRight, SearchX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProductCard, ProductCardSkeleton } from "@/components/product/product-card";
 import { SortSelect } from "@/components/shop/sort-select";
@@ -58,8 +58,10 @@ function FilterLink({
       scroll={false}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors",
-        active ? "bg-ink font-medium text-bg" : "hover:bg-surface-2",
+        "flex items-center justify-between gap-3 rounded border-[1.5px] px-3 py-2 text-[0.9375rem] whitespace-nowrap transition-colors lg:rounded-none lg:border-0 lg:border-l-2 lg:py-1.5",
+        active
+          ? "border-accent font-semibold text-accent lg:border-teak lg:text-ink"
+          : "border-line text-ink/80 hover:text-accent lg:border-transparent",
       )}
     >
       {children}
@@ -114,12 +116,12 @@ async function ShopContent({
       {/* Filters: a sidebar on large screens, stacked above the grid on phones. */}
       <aside aria-label="Filters" className="space-y-8 lg:sticky lg:top-24 lg:self-start">
         <div>
-          <h2 className="eyebrow">Category</h2>
+          <h2 className="font-sans text-[0.9375rem] font-bold tracking-normal">Category</h2>
           <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
             <li className="shrink-0">
               <FilterLink href={shopHref(current, { category: undefined })} active={!category}>
                 All furniture
-                <span className="ml-3 text-xs opacity-70">{totalCount}</span>
+                <span className="text-sm text-muted tabular-nums">{totalCount}</span>
               </FilterLink>
             </li>
             {categories.map((c) => (
@@ -129,7 +131,7 @@ async function ShopContent({
                   active={category === c.slug}
                 >
                   {c.label}
-                  <span className="ml-3 text-xs opacity-70">{counts[c.slug] ?? 0}</span>
+                  <span className="text-sm text-muted tabular-nums">{counts[c.slug] ?? 0}</span>
                 </FilterLink>
               </li>
             ))}
@@ -137,7 +139,7 @@ async function ShopContent({
         </div>
 
         <div>
-          <h2 className="eyebrow">Price</h2>
+          <h2 className="font-sans text-[0.9375rem] font-bold tracking-normal">Price</h2>
           <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
             {PRICE_BANDS.map((b) => (
               <li key={b.value} className="shrink-0">
@@ -155,16 +157,13 @@ async function ShopContent({
         </div>
 
         <div>
-          <h2 className="eyebrow">Preview</h2>
+          <h2 className="font-sans text-[0.9375rem] font-bold tracking-normal">Try at home</h2>
           <div className="mt-3">
             <FilterLink
               href={shopHref(current, { view: only3d ? undefined : "3d" })}
               active={only3d}
             >
-              <span className="flex items-center gap-2">
-                <Box className="size-4" aria-hidden />
-                Available in 3D / AR
-              </span>
+              Can be placed in your room
             </FilterLink>
           </div>
         </div>
@@ -180,7 +179,7 @@ async function ShopContent({
               <Link
                 href={shopHref(current, { q: undefined })}
                 scroll={false}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 hover:border-ink"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-surface-2 px-2.5 py-1 hover:bg-line"
               >
                 “{q}”
                 <X className="size-3.5" aria-label="Remove search" />
@@ -197,10 +196,7 @@ async function ShopContent({
 
         {result.products.length === 0 ? (
           <div className="flex flex-col items-center py-24 text-center">
-            <span className="grid size-16 place-items-center rounded-full bg-surface-2 text-muted">
-              <SearchX className="size-7" aria-hidden />
-            </span>
-            <h2 className="mt-6 font-display text-2xl">Nothing matches those filters</h2>
+            <h2 className="text-3xl">Nothing matches those filters</h2>
             <p className="mt-2 max-w-sm text-muted">
               Try a different category or price range, or clear the filters to see everything.
             </p>
@@ -209,7 +205,7 @@ async function ShopContent({
             </Link>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 xl:grid-cols-3 xl:gap-x-8">
             {result.products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -242,8 +238,8 @@ async function ShopContent({
                 href={shopHref(current, { page: n > 1 ? String(n) : undefined })}
                 aria-current={n === result.page ? "page" : undefined}
                 className={cn(
-                  "grid size-10 place-items-center rounded-full text-sm tabular-nums transition-colors",
-                  n === result.page ? "bg-ink font-medium text-bg" : "hover:bg-surface-2",
+                  "grid size-11 place-items-center rounded text-[0.9375rem] tabular-nums transition-colors",
+                  n === result.page ? "bg-accent font-semibold text-accent-ink" : "hover:bg-surface-2",
                 )}
               >
                 {n}
@@ -272,7 +268,7 @@ async function ShopContent({
 function ShopSkeleton() {
   return (
     <div className="container-page grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
-      <div className="hidden h-96 animate-pulse rounded-card bg-surface-2 lg:block" />
+      <div className="hidden h-96 animate-pulse rounded bg-surface-2 lg:block" />
       <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
           <ProductCardSkeleton key={i} />
@@ -286,9 +282,8 @@ export default function ShopPage({ searchParams }: PageProps<"/shop">) {
   return (
     <>
       <PageHeader
-        eyebrow="The collection"
-        title={<>The <em className="text-gradient">collection</em></>}
-        description="Every piece in one place. Filter by room, budget or 3D preview to find the one that fits."
+        title="Shop furniture"
+        description="Every piece from the workshop. Filter by room or budget, or show only pieces you can place in your room."
         crumbs={[{ label: "Shop" }]}
       />
       {/* Filters come from the URL, so this part renders per request. */}

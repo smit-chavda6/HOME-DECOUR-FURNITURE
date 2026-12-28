@@ -14,9 +14,9 @@ import { ImageField } from "./image-field";
 
 function Group({ icon: Icon, title, hint, children }: { icon: typeof FileText; title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-card bg-surface p-5 ring-1 ring-line sm:p-6">
+    <section className="rounded-card bg-surface p-5 border border-line sm:p-6">
       <div className="mb-5 flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+        <span className="grid size-9 shrink-0 place-items-center rounded bg-accent-soft text-accent">
           <Icon className="size-4" aria-hidden />
         </span>
         <div>
@@ -40,7 +40,7 @@ function ArticlePreview({ title, excerpt, image, body }: { title: string; excerp
     .slice(0, 6);
   const words = body.split(/\s+/).filter(Boolean).length;
   return (
-    <article className="overflow-hidden rounded-card bg-surface-solid ring-1 ring-line">
+    <article className="overflow-hidden rounded-card bg-surface-solid border border-line">
       <div className="aspect-[16/9] bg-surface-2">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -140,7 +140,7 @@ export function PostForm({ post }: { post: PostFormValues }) {
           </div>
         </Group>
 
-        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded-full p-2">
+        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded p-2">
           <SubmitButton size="lg" pendingText="Saving…" disabled={uploading}>
             {post.id ? "Save article" : "Create article"}
           </SubmitButton>

@@ -89,6 +89,17 @@ export async function getAdminProducts(q?: string): Promise<AdminProductRow[]> {
   }));
 }
 
+/** Active products with 3 or fewer left, lowest first. */
+export async function getLowStock(limit = 5) {
+  await connectDb();
+  const docs = await Product.find({ is_active: { $ne: false }, stock: { $lte: 3 } })
+    .sort({ stock: 1, name: 1 })
+    .limit(limit)
+    .select("name stock")
+    .lean();
+  return docs.map((d) => ({ id: String(d._id), name: d.name, stock: d.stock ?? 0 }));
+}
+
 /** Raw values for the product edit form. */
 export async function getProductForEdit(id: string) {
   if (!isValidObjectId(id)) return null;

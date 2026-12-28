@@ -54,7 +54,7 @@ export function ImageField({
 
   return (
     <div className="grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface-2 ring-1 ring-line">
+      <div className="relative aspect-square overflow-hidden rounded bg-surface-2 border border-line">
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={preview} alt="Preview" className="size-full object-cover" />

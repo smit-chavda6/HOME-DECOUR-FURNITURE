@@ -38,7 +38,7 @@ function Option({
   const body = (
     <>
       <span className="flex items-start justify-between">
-        <span className="glass grid size-12 place-items-center rounded-2xl text-accent">
+        <span className="glass grid size-12 place-items-center rounded text-accent">
           {busy ? <LoaderCircle className="size-5 animate-spin" aria-hidden /> : <Icon className="size-5" aria-hidden />}
         </span>
         {badge && <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-ink">{badge}</span>}
@@ -130,7 +130,7 @@ export function LiveRoom({ products }: { products: ArProduct[] }) {
   }
 
   if (products.length === 0) {
-    return <p className="rounded-panel bg-surface px-6 py-16 text-center text-muted">No 3D pieces are available yet.</p>;
+    return <p className="rounded bg-surface px-6 py-16 text-center text-muted">No 3D pieces are available yet.</p>;
   }
 
   return (

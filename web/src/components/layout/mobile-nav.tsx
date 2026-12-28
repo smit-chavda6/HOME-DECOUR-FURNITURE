@@ -5,15 +5,19 @@ import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { Menu, X } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
-import { mainNav, site } from "@/lib/site";
+import { mainNav } from "@/lib/site";
 
 const extraLinks = [
-  { label: "Wishlist", href: "/wishlist" },
+  { label: "All furniture", href: "/shop" },
+  { label: "About us", href: "/about" },
+  { label: "Journal", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+  { label: "Saved pieces", href: "/wishlist" },
   { label: "Account", href: "/account" },
   { label: "FAQ", href: "/faq" },
 ];
 
-/** Slide-in menu for small screens. Hidden from md upwards. */
+/** Slide-in menu for small screens. Hidden from lg upwards, where the header shows the links. */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
 
@@ -24,21 +28,21 @@ export function MobileNav() {
         className={buttonStyles({
           variant: "ghost",
           size: "icon",
-          className: "-ml-2 md:hidden",
+          className: "-ml-2 lg:hidden",
         })}
       >
         <Menu aria-hidden />
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col bg-surface p-6 shadow-2xl"
+          className="fixed inset-y-0 left-0 z-50 flex w-[min(21rem,88vw)] flex-col overflow-y-auto bg-bg p-6"
         >
           <div className="flex items-center justify-between">
-            <Dialog.Title className="font-display text-xl font-semibold">
-              {site.name}
+            <Dialog.Title className="font-display text-xl">
+              Home Decor
             </Dialog.Title>
             <Dialog.Close
               aria-label="Close menu"
@@ -49,13 +53,13 @@ export function MobileNav() {
           </div>
 
           <nav aria-label="Mobile" className="mt-8">
-            <ul className="space-y-1">
+            <ul className="divide-y divide-line border-y border-line">
               {[...mainNav, ...extraLinks].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-3 py-3 font-display text-2xl transition-colors hover:bg-surface-2"
+                    className="block py-3.5 text-lg font-medium transition-colors hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -64,7 +68,7 @@ export function MobileNav() {
             </ul>
           </nav>
 
-          <p className="mt-auto text-sm text-muted">{site.tagline}</p>
+          <p className="mt-auto pt-8 text-sm text-muted">Furniture from our Ahmedabad workshop. Place any piece in your room before you buy.</p>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

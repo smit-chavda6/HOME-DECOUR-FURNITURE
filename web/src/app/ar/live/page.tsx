@@ -20,7 +20,7 @@ export default async function LiveRoomPage() {
         eyebrow="Live AR room"
         title={
           <>
-            Style your room <em className="text-gradient">before</em> you buy.
+            Style your room before you buy.
           </>
         }
         description="Place several pieces at once, drag them where you want, turn them to fit, then save a picture to share."
@@ -28,7 +28,7 @@ export default async function LiveRoomPage() {
       />
       <div className="container-page">
         {/* Reads ?product= to start with a chosen piece. */}
-        <Suspense fallback={<div className="h-72 animate-pulse rounded-panel bg-surface" />}>
+        <Suspense fallback={<div className="h-72 animate-pulse rounded bg-surface" />}>
           <LiveRoom products={products} />
         </Suspense>
       </div>

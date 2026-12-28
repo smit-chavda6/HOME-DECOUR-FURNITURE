@@ -15,7 +15,7 @@ export function OrderStatus({ status }: { status: string }) {
   return (
     <span
       className={cn(
-        "inline-flex rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex rounded-sm px-2.5 py-1 text-xs font-semibold",
         tone[status] ?? "bg-surface-2 text-ink",
       )}
     >

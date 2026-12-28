@@ -82,12 +82,12 @@ export const defaultSettings: StoreSettings = {
 };
 
 export const defaultHome: HomeContent = {
-  eyebrow: "Home Decor Furniture · Since 2014",
-  line1: "Furniture for",
-  line2: "the room",
-  line3: "you live in",
+  eyebrow: "Home Decor Furniture, since 2014",
+  line1: "Teak, cane and cotton,",
+  line2: "made to fit",
+  line3: "your room",
   sentence:
-    "Considered pieces in honest materials. Place any of them in your own room with your phone, and buy only when it fits.",
+    "Furniture from our Ahmedabad workshop. Put any piece in your own room with your phone, check the size, then order.",
   primaryLabel: "Explore the collection",
   primaryHref: "/shop",
   secondaryLabel: "Try it in your room",

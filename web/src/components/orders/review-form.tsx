@@ -58,7 +58,7 @@ export function ReviewForm({ productId, productName, rating, comment }: ReviewFo
   const shown = hover || stars;
 
   return (
-    <form action={action} className="w-full space-y-4 rounded-2xl bg-surface-2 p-5">
+    <form action={action} className="w-full space-y-4 rounded bg-surface-2 p-5">
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="rating" value={stars || ""} />
 

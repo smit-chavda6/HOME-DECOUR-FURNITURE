@@ -25,20 +25,20 @@ async function SuccessContent({ searchParams }: { searchParams: PageProps<"/chec
   return (
     <div className="mx-auto max-w-2xl text-center">
       <SuccessCelebration />
-      <p className="eyebrow mt-8 justify-center">Order {orderNumber(order.id)}</p>
-      <h1 className="mt-4 text-5xl leading-[0.95] font-semibold sm:text-6xl">
-        Thank you, <em className="text-gradient">{order.fullName.split(" ")[0]}</em>.
+      <h1 className="mt-8 text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.04]">
+        Thank you, {order.fullName.split(" ")[0]}.
       </h1>
+      <p className="mt-3 font-semibold text-teak">Order {orderNumber(order.id)}</p>
       <p className="mx-auto mt-6 max-w-lg text-lg leading-relaxed text-muted">
         Your order is confirmed. We will keep you posted by email, and you can follow it from your
         account at any time.
       </p>
 
-      <div className="mt-12 overflow-hidden rounded-panel border border-line bg-surface text-left">
+      <div className="mt-12 overflow-hidden rounded border border-line bg-surface text-left">
         <ul className="divide-y divide-line">
           {order.lines.map((line) => (
             <li key={line.productId} className="flex items-center gap-4 px-6 py-4">
-              <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface-2">
+              <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-surface-2">
                 {line.image && <Image src={line.image} alt="" fill sizes="56px" className="object-cover" />}
               </span>
               <span className="flex-1 text-sm">
@@ -83,7 +83,7 @@ export default function SuccessPage({ searchParams }: PageProps<"/checkout/succe
     <div className="relative overflow-hidden">
       <div className="spotlight pointer-events-none absolute inset-0 [--x:50%] [--y:0%]" />
       <div className="relative container-page py-16 lg:py-24">
-        <Suspense fallback={<div className="mx-auto h-96 max-w-2xl animate-pulse rounded-panel bg-surface" />}>
+        <Suspense fallback={<div className="mx-auto h-96 max-w-2xl animate-pulse rounded bg-surface" />}>
           <SuccessContent searchParams={searchParams} />
         </Suspense>
       </div>

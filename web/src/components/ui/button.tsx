@@ -1,23 +1,23 @@
 import { cn } from "@/lib/utils";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0";
+  "relative inline-flex items-center justify-center gap-2 rounded font-semibold whitespace-nowrap transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0";
 
 const variants = {
-  /** Copper gradient with a soft glow: the main call to action. */
-  primary:
-    "bg-[linear-gradient(110deg,var(--accent),var(--accent-2)_50%,var(--accent))] bg-[length:200%_100%] bg-left text-accent-ink shadow-[0_10px_40px_-12px_var(--glow)] hover:bg-right hover:shadow-[0_14px_50px_-10px_var(--glow)]",
-  outline: "glass text-ink hover:border-ink/30 hover:bg-ink/[0.07]",
+  /** Solid indigo: the one main action in a view. */
+  primary: "bg-accent text-accent-ink hover:bg-accent-hover",
+  /** Indigo outline for the second action beside a primary one. */
+  outline: "border-[1.5px] border-accent text-accent hover:bg-accent/[0.07]",
   ghost: "text-ink hover:bg-ink/[0.07]",
-  /** Light pill for use on dark imagery or the inverse bands. */
-  inverse: "bg-ink text-bg hover:bg-ink/85",
+  /** Cotton on indigo panels or dark imagery. */
+  inverse: "bg-on-indigo text-indigo hover:bg-on-indigo/90",
 } as const;
 
 const sizes = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-13 px-8 text-[0.95rem]",
-  icon: "size-10",
+  sm: "h-9 px-3.5 text-sm",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-[3.25rem] px-7 text-base",
+  icon: "size-11",
 } as const;
 
 type ButtonStyle = {

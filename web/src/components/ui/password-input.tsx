@@ -12,11 +12,11 @@ type PasswordInputProps = React.ComponentProps<typeof Input> & {
 };
 
 const LEVELS = [
-  { label: "Too short", color: "bg-red-500" },
-  { label: "Weak", color: "bg-orange-500" },
-  { label: "Fair", color: "bg-amber-400" },
-  { label: "Good", color: "bg-lime-500" },
-  { label: "Strong", color: "bg-emerald-500" },
+  { label: "Too short", color: "bg-madder" },
+  { label: "Weak", color: "bg-madder/70" },
+  { label: "Fair", color: "bg-teak" },
+  { label: "Good", color: "bg-sage/70" },
+  { label: "Strong", color: "bg-sage" },
 ];
 
 /** Rough strength score 0–4: length plus variety of character types. */
@@ -52,7 +52,7 @@ export function PasswordInput({ meter, className, onChange, ...props }: Password
           onClick={() => setShown((s) => !s)}
           aria-label={shown ? "Hide password" : "Show password"}
           aria-pressed={shown}
-          className="absolute inset-y-0 right-1 grid w-10 place-items-center rounded-lg text-muted transition-colors hover:text-ink"
+          className="absolute inset-y-0 right-1 grid w-10 place-items-center rounded text-muted transition-colors hover:text-ink"
         >
           {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
         </button>
@@ -61,9 +61,9 @@ export function PasswordInput({ meter, className, onChange, ...props }: Password
         <div className="mt-2 flex items-center gap-3" aria-live="polite">
           <div className="grid flex-1 grid-cols-4 gap-1">
             {[1, 2, 3, 4].map((n) => (
-              <span key={n} className="h-1 overflow-hidden rounded-full bg-line">
+              <span key={n} className="h-1 overflow-hidden rounded-sm bg-line">
                 <motion.span
-                  className={cn("block h-full rounded-full", LEVELS[level].color)}
+                  className={cn("block h-full rounded-sm", LEVELS[level].color)}
                   initial={false}
                   animate={{ scaleX: level >= n ? 1 : 0 }}
                   style={{ originX: 0 }}

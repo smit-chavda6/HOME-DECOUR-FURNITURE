@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Bricolage_Grotesque, Schibsted_Grotesk, Space_Mono } from "next/font/google";
+import { Hanken_Grotesk, Young_Serif } from "next/font/google";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { ChatWidget } from "@/components/chat/chat-widget";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
@@ -11,34 +11,20 @@ import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 /*
- * Typography:
- *  - Bricolage Grotesque: characterful display grotesque for headings (optical sizes).
- *  - Schibsted Grotesk: crisp editorial sans for body copy and UI.
- *  - Bodoni Moda italic: high-contrast fashion serif for accent words.
- *  - Space Mono: small labels, counters and the intro tagline (as on the old site).
+ * Typography ("Made in Ahmedabad"):
+ *  - Young Serif: a sturdy, slightly hand-cut serif for headings and big
+ *    product names. One weight only; hierarchy comes from size.
+ *  - Hanken Grotesk: plain, legible grotesque for everything else.
  */
-const display = Bricolage_Grotesque({
+const display = Young_Serif({
   variable: "--font-display-face",
   subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+  weight: "400",
 });
 
-const body = Schibsted_Grotesk({
+const body = Hanken_Grotesk({
   variable: "--font-body",
   subsets: ["latin"],
-});
-
-const serif = Bodoni_Moda({
-  variable: "--font-serif-face",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-});
-
-const mono = Space_Mono({
-  variable: "--font-mono-face",
-  subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -52,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0908",
+  themeColor: "#eeeae0",
   colorScheme: "dark light",
 };
 
@@ -60,10 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <head>
         {/* Both run before the first paint: saved theme, and skip the intro for returning visitors. */}
@@ -73,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Preloader />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"
         >
           Skip to content
         </a>

@@ -66,7 +66,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
             defaultValue={q}
             placeholder="Search by name"
             aria-label="Search products"
-            className="h-11 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-sm shadow-[var(--shadow-sm)] transition focus:border-accent/60 focus:shadow-[0_0_0_4px_var(--glow)] focus:outline-none"
+            className="h-11 w-full rounded border border-line bg-surface pr-4 pl-11 text-sm transition focus:border-accent/60 focus:shadow-[0_0_0_4px_var(--glow)] focus:outline-none"
           />
         </form>
         <nav aria-label="Filter by category" className="flex gap-2 overflow-x-auto pb-1">
@@ -78,7 +78,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                 href={href(c)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "shrink-0 rounded-full border px-4 py-2 text-sm capitalize transition",
+                  "shrink-0 rounded border px-4 py-2 text-sm capitalize transition",
                   active
                     ? "border-transparent bg-accent font-medium text-accent-ink shadow-[0_8px_24px_-10px_var(--glow)]"
                     : "border-line bg-surface hover:border-accent/40 hover:text-accent",
@@ -124,13 +124,13 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                 )}
                 <span className="absolute top-3 left-3 flex gap-1.5">
                   {p.featured && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
+                    <span className="inline-flex items-center gap-1 rounded bg-black/55 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
                       <Sparkles className="size-3" aria-hidden />
                       Featured
                     </span>
                   )}
                   {p.has3d && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
+                    <span className="inline-flex items-center gap-1 rounded bg-black/55 px-2.5 py-1 text-[0.68rem] font-medium text-white backdrop-blur">
                       <Box className="size-3" aria-hidden />
                       3D
                     </span>
@@ -138,7 +138,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                 </span>
                 <span
                   className={cn(
-                    "absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono text-[0.65rem] font-bold tracking-wider uppercase backdrop-blur",
+                    "absolute top-3 right-3 rounded px-2.5 py-1 font-mono text-[0.65rem] font-bold tracking-wider backdrop-blur",
                     p.stock === 0
                       ? "bg-red-600/85 text-white"
                       : p.stock <= 3
@@ -152,10 +152,10 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
 
               <div className="flex flex-1 flex-col p-4">
                 <p className="eyebrow capitalize">{p.category}</p>
-                <Link href={`/products/${p.id}`} className="mt-1 font-display text-lg leading-snug font-semibold tracking-tight hover:text-accent">
+                <Link href={`/products/${p.id}`} className="mt-1 text-[1.0625rem] leading-snug font-semibold hover:underline">
                   {p.name}
                 </Link>
-                <p className="mt-1 font-display text-xl font-semibold text-accent tabular-nums">{formatPrice(p.price)}</p>
+                <p className="mt-1 text-lg font-bold text-teak tabular-nums">{formatPrice(p.price)}</p>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
                   <span className="flex items-center gap-2 text-xs text-muted">
@@ -168,14 +168,14 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${p.name} in the shop`}
-                      className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+                      className="grid size-8 place-items-center rounded text-muted transition hover:bg-surface-2 hover:text-ink"
                     >
                       <ExternalLink className="size-3.5" aria-hidden />
                     </a>
                     <Link
                       href={`/products/${p.id}`}
                       aria-label={`Edit ${p.name}`}
-                      className="grid size-8 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-ink"
+                      className="grid size-8 place-items-center rounded text-muted transition hover:bg-surface-2 hover:text-ink"
                     >
                       <PencilLine className="size-3.5" aria-hidden />
                     </Link>

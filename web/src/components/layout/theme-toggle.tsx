@@ -4,11 +4,11 @@ import { Moon, Sun } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { THEME_STORAGE_KEY } from "@/lib/inline-scripts";
 
-/** Switches between the default dark theme and the light theme, and remembers the choice. */
+/** Switches between the default light (cotton) theme and the dark (indigo night) theme, and remembers the choice. */
 export function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;
-    // Dark is the default look; light is the alternative.
+    // Light is the default look; dark is the alternative.
     const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     root.setAttribute("data-theme", next);
     try {

@@ -192,7 +192,7 @@ export function RevenueChart({ data }: { data: { date: string; revenue: number; 
 
       {a && active !== null && (
         <div
-          className="pointer-events-none absolute top-2 z-10 min-w-36 rounded-xl border border-line bg-surface-solid/95 px-3 py-2 text-sm shadow-lg"
+          className="pointer-events-none absolute top-2 z-10 min-w-36 rounded border border-line bg-surface-solid/95 px-3 py-2 text-sm shadow-lg"
           style={{
             // beside the crosshair, on whichever side has room, so the point stays visible
             left: x(active) > width / 2 ? Math.max(x(active) - 166, 0) : Math.min(x(active) + 14, width - 152),
@@ -203,7 +203,7 @@ export function RevenueChart({ data }: { data: { date: string; revenue: number; 
             <span className="h-0.5 w-3 rounded bg-[var(--series-1)]" aria-hidden />
             Revenue · {a.orders} {a.orders === 1 ? "order" : "orders"}
           </p>
-          <p className="mt-1 font-mono text-[10px] tracking-wider text-muted uppercase">{dayLabel(a.date, true)}</p>
+          <p className="mt-1 text-[11px] text-muted">{dayLabel(a.date, true)}</p>
         </div>
       )}
     </div>
@@ -220,9 +220,9 @@ export function StatusBars({ rows }: { rows: { label: string; value: number; hre
         <li key={r.label}>
           <a href={r.href} className="group grid grid-cols-[7.5rem_minmax(0,1fr)_2.5rem] items-center gap-3 text-sm">
             <span className="truncate text-muted transition-colors group-hover:text-ink">{r.label}</span>
-            <span className="h-2.5 overflow-hidden rounded-full bg-surface-2">
+            <span className="h-2.5 overflow-hidden rounded-sm bg-surface-2">
               <span
-                className="block h-full rounded-full bg-[var(--series-1)] transition-[width,filter] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-125"
+                className="block h-full rounded-sm bg-[var(--series-1)] transition-[width,filter] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:brightness-125"
                 style={{ width: mounted ? `${Math.max((r.value / max) * 100, r.value ? 4 : 0)}%` : "0%", transitionDelay: `${i * 80}ms` }}
               />
             </span>
@@ -238,68 +238,26 @@ export function StatusBars({ rows }: { rows: { label: string; value: number; hre
  * Greeting with the sun's place in today's sky: an arc from 6 am to 7 pm
  * (India time) with the sun where it is now, or a moon at night.
  */
-export function SunArc({ name }: { name: string }) {
+/** "Good evening, Smit" in India time, with today's date. Neutral until mounted. */
+export function Greeting({ name, children }: { name: string; children?: React.ReactNode }) {
   const mounted = useMounted();
   const now = mounted ? new Date() : null;
-  const parts = now
-    ? new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" })
-        .formatToParts(now)
-        .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {})
-    : null;
-  const hours = parts ? Number(parts.hour) + Number(parts.minute) / 60 : 12;
-  const greeting = !mounted ? "Hello" : hours < 12 ? "Good morning" : hours < 17 ? "Good afternoon" : "Good evening";
-  const day = hours >= 6 && hours <= 19;
-  const p = Math.min(Math.max((hours - 6) / 13, 0), 1);
-  const angle = Math.PI * (1 - p);
-  const cx = 110 + Math.cos(angle) * 90;
-  const cy = 100 - Math.sin(angle) * 80;
+  const hour = now
+    ? Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(now))
+    : 12;
+  const greeting = !mounted ? "Hello" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const dateText = now
     ? new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" }).format(now)
-    : " ";
+    : "\u00a0";
 
   return (
-    <div className="flex items-center justify-between gap-6">
-      <div className="min-w-0">
-        <p className="eyebrow">{dateText}</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          {greeting}, <span className="text-gradient font-serif font-normal italic">{name}</span>
-        </h1>
-      </div>
-      <svg viewBox="0 0 220 114" className="hidden h-24 w-48 shrink-0 sm:block" aria-hidden>
-        <defs>
-          <radialGradient id="sun-glow">
-            <stop offset="0" stopColor="#ffd9a0" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <path d="M20 100A90 80 0 0 1 200 100" fill="none" stroke="var(--line)" strokeWidth="1.5" strokeDasharray="3 5" />
-        <path
-          d="M20 100A90 80 0 0 1 200 100"
-          fill="none"
-          stroke="var(--accent)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          pathLength={1}
-          strokeDasharray="1"
-          strokeDashoffset={mounted && day ? 1 - p : 1}
-          style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(0.65,0,0.35,1)" }}
-        />
-        <line x1="8" x2="212" y1="100" y2="100" stroke="var(--line)" strokeWidth="1.5" />
-        {mounted &&
-          (day ? (
-            <g className="fade-in">
-              <circle cx={cx} cy={cy} r="22" fill="url(#sun-glow)" />
-              <circle cx={cx} cy={cy} r="7" fill="#f3b46f" />
-            </g>
-          ) : (
-            <g className="fade-in">
-              <circle cx="110" cy="38" r="9" fill="var(--accent-2)" />
-              <circle cx="114" cy="35" r="8" fill="var(--bg)" />
-            </g>
-          ))}
-        <text x="20" y="110" textAnchor="middle" className="fill-[var(--muted)] font-mono text-[10px]">6am</text>
-        <text x="200" y="110" textAnchor="middle" className="fill-[var(--muted)] font-mono text-[10px]">7pm</text>
-      </svg>
+    <div>
+      <h1 className="text-[2rem] leading-[1.08] sm:text-[2.5rem]">
+        {greeting}, {name}
+      </h1>
+      <p className="mt-2 text-[0.9375rem] text-muted">
+        {dateText}. {children}
+      </p>
     </div>
   );
 }

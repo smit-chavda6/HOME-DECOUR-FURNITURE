@@ -12,7 +12,7 @@ export function SceneLoader({ visible, label = "Loading 3D" }: { visible: boolea
     >
       <div className="flex flex-col items-center gap-4">
         <span className="size-14 animate-spin rounded-full border-2 border-line border-t-accent" />
-        <span className="text-xs tracking-[0.25em] text-muted uppercase">{label}</span>
+        <span className="text-xs text-muted">{label}</span>
       </div>
     </div>
   );

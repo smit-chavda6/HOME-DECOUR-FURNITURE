@@ -88,18 +88,18 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed right-4 bottom-24 z-40 flex h-[min(36rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-panel bg-surface shadow-2xl ring-1 ring-line"
+            className="fixed right-4 bottom-24 z-40 flex h-[min(36rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded border border-line bg-bg shadow-[var(--shadow)]"
           >
             <header className="flex items-center justify-between border-b border-line px-5 py-4">
               <div>
-                <p className="font-display text-lg font-medium">Ask us anything</p>
-                <p className="text-xs text-muted">AI assistant · usually instant</p>
+                <p className="font-display text-xl">Ask us anything</p>
+                <p className="text-[0.8125rem] text-muted">An AI assistant answers right away</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="grid size-9 place-items-center rounded-full hover:bg-surface-2"
+                className="grid size-10 place-items-center rounded hover:bg-surface-2"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -110,8 +110,8 @@ export function ChatWidget() {
                 <div key={i} className={cn("flex flex-col", m.role === "user" ? "items-end" : "items-start")}>
                   <p
                     className={cn(
-                      "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line",
-                      m.role === "user" ? "rounded-br-md bg-accent text-accent-ink" : "rounded-bl-md bg-surface-2",
+                      "max-w-[85%] rounded px-4 py-2.5 text-[0.9375rem] leading-relaxed whitespace-pre-line",
+                      m.role === "user" ? "bg-accent text-accent-ink" : "bg-surface-2",
                     )}
                   >
                     {m.text}
@@ -123,14 +123,14 @@ export function ChatWidget() {
                           <Link
                             href={`/shop/${p.slug}`}
                             onClick={() => setOpen(false)}
-                            className="flex items-center gap-3 rounded-2xl p-2 ring-1 ring-line transition-colors hover:bg-surface-2"
+                            className="flex items-center gap-3 rounded border border-line p-2 transition-colors hover:bg-surface-2"
                           >
-                            <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface-2">
+                            <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-surface-2">
                               {p.image && <Image src={p.image} alt="" fill sizes="56px" className="object-cover" />}
                             </span>
                             <span className="min-w-0">
-                              <span className="block truncate text-sm font-medium">{p.name}</span>
-                              <span className="block text-xs text-muted tabular-nums">{formatPrice(p.price)}</span>
+                              <span className="block truncate text-sm font-semibold">{p.name}</span>
+                              <span className="block text-sm font-bold text-teak tabular-nums">{formatPrice(p.price)}</span>
                             </span>
                           </Link>
                         </li>
@@ -152,7 +152,7 @@ export function ChatWidget() {
                       <button
                         type="button"
                         onClick={() => send(s)}
-                        className="rounded-full border border-line px-3 py-1.5 text-xs transition-colors hover:border-accent hover:text-accent"
+                        className="rounded border-[1.5px] border-line px-3 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent"
                       >
                         {s}
                       </button>
@@ -176,13 +176,13 @@ export function ChatWidget() {
                 maxLength={500}
                 placeholder="Type your question…"
                 aria-label="Message"
-                className="h-11 min-w-0 flex-1 rounded-full bg-surface-2 px-4 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+                className="h-11 min-w-0 flex-1 rounded border-[1.5px] border-line bg-surface px-3.5 text-[0.9375rem] focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink disabled:opacity-40"
+                className="grid size-11 shrink-0 place-items-center rounded bg-accent text-accent-ink disabled:opacity-40"
               >
                 <ArrowUp className="size-5" aria-hidden />
               </button>
@@ -196,9 +196,10 @@ export function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close shopping assistant" : "Open shopping assistant"}
         aria-expanded={open}
-        className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-ink text-bg shadow-xl transition-transform hover:scale-105"
+        className="fixed right-4 bottom-4 z-40 flex h-12 items-center gap-2 rounded bg-accent px-4 font-semibold text-accent-ink shadow-[var(--shadow)] transition-colors hover:bg-accent-hover"
       >
-        {open ? <X className="size-6" aria-hidden /> : <MessageCircle className="size-6" aria-hidden />}
+        {open ? <X className="size-5" aria-hidden /> : <MessageCircle className="size-5" aria-hidden />}
+        <span className="hidden sm:inline">{open ? "Close" : "Ask us"}</span>
       </button>
     </>
   );

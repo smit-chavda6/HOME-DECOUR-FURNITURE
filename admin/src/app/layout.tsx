@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Bricolage_Grotesque, Schibsted_Grotesk, Space_Mono } from "next/font/google";
+import { Hanken_Grotesk, Young_Serif } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ variable: "--font-display-face", subsets: ["latin"] });
-const body = Schibsted_Grotesk({ variable: "--font-body", subsets: ["latin"] });
-const mono = Space_Mono({ variable: "--font-mono-face", subsets: ["latin"], weight: ["400", "700"] });
-const serif = Bodoni_Moda({ variable: "--font-serif-face", subsets: ["latin"], style: ["italic"] });
+// Same type as the shop: Young Serif headings, Hanken Grotesk for everything else.
+const display = Young_Serif({ variable: "--font-display-face", subsets: ["latin"], weight: "400" });
+const body = Hanken_Grotesk({ variable: "--font-body", subsets: ["latin"] });
 
 // Every page is rendered per request, so each one gets the fresh CSP nonce
 // from proxy.ts (static HTML could not carry it) and is never cached.
@@ -25,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

@@ -21,7 +21,7 @@ export default async function ArPage() {
     <>
       <PageHeader
         eyebrow="HomeSphere AR"
-        title={<>See it in <em className="text-gradient">your room</em> before you buy</>}
+        title={<>See it in your room before you buy</>}
         description="Explore pieces in 3D, place them on your floor at real size with your phone, or let our AI suggest furniture from a photo of your room."
         crumbs={[{ label: "AR Studio" }]}
       >
@@ -34,13 +34,12 @@ export default async function ArPage() {
       <section aria-labelledby="studio" className="container-page">
         <h2 id="studio" className="sr-only">3D and AR viewer</h2>
         {/* The selected product comes from ?product= in the URL. */}
-        <Suspense fallback={<div className="aspect-[16/10] animate-pulse rounded-panel bg-surface-2" />}>
+        <Suspense fallback={<div className="aspect-[16/10] animate-pulse rounded bg-surface-2" />}>
           <ArStudio products={products} />
         </Suspense>
       </section>
 
       <section aria-labelledby="advisor" className="container-page mt-24 border-t border-line pt-16">
-        <p className="eyebrow">AI room advisor</p>
         <h2 id="advisor" className="mt-3 max-w-2xl font-display text-3xl font-medium tracking-tight sm:text-4xl">
           Not sure what suits your space? Show us.
         </h2>

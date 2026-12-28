@@ -26,11 +26,11 @@ export function WishlistButton({ product, variant = "icon", className }: Wishlis
         aria-pressed={active}
         onClick={() => toggle(product)}
         className={cn(
-          "glass inline-flex h-13 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-colors hover:bg-ink/[0.07]",
+          "inline-flex h-[3.25rem] items-center justify-center gap-2 rounded border-[1.5px] border-line px-6 text-base font-semibold transition-colors hover:border-ink",
           className,
         )}
       >
-        <Heart className={cn("size-4 transition-transform", active && "scale-110 fill-accent text-accent")} aria-hidden />
+        <Heart className={cn("size-4 transition-transform", active && "fill-madder text-madder")} aria-hidden />
         {active ? "Saved" : "Save"}
       </button>
     );
@@ -40,14 +40,14 @@ export function WishlistButton({ product, variant = "icon", className }: Wishlis
     <button
       type="button"
       aria-pressed={active}
-      aria-label={active ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+      aria-label={active ? `Remove ${product.name} from saved pieces` : `Save ${product.name}`}
       onClick={() => toggle(product)}
       className={cn(
-        "grid size-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition-transform hover:scale-110",
+        "grid size-10 place-items-center rounded bg-surface/90 text-ink transition-colors hover:bg-surface",
         className,
       )}
     >
-      <Heart className={cn("size-4.5", active && "fill-accent text-accent")} aria-hidden />
+      <Heart className={cn("size-[1.125rem]", active && "fill-madder text-madder")} aria-hidden />
     </button>
   );
 }

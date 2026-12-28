@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { Lock } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
-import { delay } from "@/lib/motion";
 import { AuthShowcase } from "./auth-showcase";
 import { AuthTabs } from "./auth-tabs";
 
@@ -20,8 +19,8 @@ type AuthShellProps = {
 };
 
 /**
- * Split layout shared by the login and register pages: an animated room
- * scene on one side, and the form on the other with each part settling in.
+ * Split layout shared by the login and register pages: an indigo panel on
+ * one side, the form on the other.
  */
 export function AuthShell({ mode, title, description, children }: AuthShellProps) {
   return (
@@ -35,28 +34,28 @@ export function AuthShell({ mode, title, description, children }: AuthShellProps
       </div>
 
       <div className="mx-auto flex w-full max-w-md flex-col justify-center py-4">
-        <div className="enter-rise" style={delay(100)}>
+        <div>
           {/* Tabs read ?next= from the URL, which is only known per request. */}
-          <Suspense fallback={<div className="h-12 rounded-full bg-surface-2" />}>
+          <Suspense fallback={<div className="h-12 rounded bg-surface-2" />}>
             <AuthTabs mode={mode} />
           </Suspense>
         </div>
 
-        <h1 className="enter-mask mt-10 text-4xl leading-tight font-semibold tracking-tight sm:text-5xl" style={delay(220)}>
+        <h1 className="mt-10 text-[clamp(2.25rem,4vw,3rem)] leading-[1.06]">
           {title}
         </h1>
-        <p className="enter-rise mt-3 text-lg text-muted" style={delay(340)}>
+        <p className="mt-3 text-lg text-muted">
           {description}
         </p>
 
-        <div className="enter-rise mt-9" style={delay(460)}>
+        <div className="mt-9">
           {/* The forms read ?next= from the URL, which is only known per request. */}
-          <Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-surface-2" />}>
+          <Suspense fallback={<div className="h-80 animate-pulse rounded bg-surface-2" />}>
             {children}
           </Suspense>
         </div>
 
-        <p className="enter-rise mt-10 flex items-center justify-center gap-2 text-xs text-muted" style={delay(600)}>
+        <p className="mt-10 flex items-center justify-center gap-2 text-xs text-muted">
           <Lock className="size-3.5" aria-hidden />
           Passwords are hashed and never stored in plain text.
         </p>

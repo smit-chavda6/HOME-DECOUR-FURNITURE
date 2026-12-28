@@ -37,7 +37,7 @@ export function SearchDialog() {
         >
           <div className="container-page py-6 sm:py-8">
             <div className="flex items-center justify-between">
-              <Dialog.Title className="eyebrow">Search</Dialog.Title>
+              <Dialog.Title className="text-[0.9375rem] font-semibold">Search</Dialog.Title>
               <Dialog.Close
                 aria-label="Close search"
                 className={buttonStyles({ variant: "ghost", size: "icon" })}
@@ -61,7 +61,7 @@ export function SearchDialog() {
               <button
                 type="submit"
                 aria-label="Search"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink"
+                className="grid size-11 shrink-0 place-items-center rounded bg-accent text-accent-ink"
               >
                 <ArrowRight className="size-5" aria-hidden />
               </button>
@@ -74,7 +74,7 @@ export function SearchDialog() {
                   key={category.slug}
                   href={`/shop?category=${category.slug}`}
                   onClick={() => setOpen(false)}
-                  className="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-ink"
+                  className="rounded border-[1.5px] border-line px-3.5 py-1.5 text-sm transition-colors hover:border-ink"
                 >
                   {category.label}
                 </Link>

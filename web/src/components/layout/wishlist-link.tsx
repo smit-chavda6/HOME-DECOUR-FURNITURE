@@ -15,7 +15,7 @@ export function WishlistLink() {
   return (
     <Link
       href="/wishlist"
-      aria-label={shown > 0 ? `Wishlist, ${shown} saved` : "Wishlist"}
+      aria-label={shown > 0 ? `Saved pieces, ${shown}` : "Saved pieces"}
       className={buttonStyles({
         variant: "ghost",
         size: "icon",
@@ -24,7 +24,7 @@ export function WishlistLink() {
     >
       <Heart aria-hidden />
       {shown > 0 && (
-        <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[0.6875rem] font-semibold text-bg">
+        <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-teak px-1 text-[0.6875rem] font-semibold text-bg">
           {shown}
         </span>
       )}

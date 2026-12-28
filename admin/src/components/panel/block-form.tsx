@@ -2,7 +2,6 @@
 
 import { useActionState, useState } from "react";
 import {
-  ArrowRight,
   CalendarDays,
   Eye,
   Heading1,
@@ -12,7 +11,6 @@ import {
   Megaphone,
   MousePointerClick,
   Phone,
-  ScanLine,
   Share2,
   Store,
   X,
@@ -56,52 +54,31 @@ type Values = Record<string, string | boolean>;
 /* ----------------------------------------------------------- previews --- */
 
 function HomePreview({ v }: { v: Values }) {
+  const headline = [v.line1, v.line2, v.line3].map((x) => String(x ?? "").trim()).filter(Boolean).join(" ") || "Your headline";
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#0c0a09] p-5 text-white ring-1 ring-white/10">
-      <div className="absolute inset-0 bg-[radial-gradient(30rem_18rem_at_0%_100%,rgb(227_165_111/0.2),transparent_70%)]" />
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.035)_0_1px,transparent_1px_3rem)]" />
-      <div className="relative grid grid-cols-[1.1fr_0.9fr] items-center gap-4">
-        <div className="min-w-0">
-          {v.eyebrow && (
-            <p className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[0.55rem] text-white/80">
-              <span className="size-1 rounded-full bg-[#e3a56f]" />
-              {String(v.eyebrow)}
-            </p>
+    <div className="grid grid-cols-[1fr_1.1fr] overflow-hidden rounded border border-line bg-[#eeeae0] text-[#14161c]">
+      <div className="min-w-0 p-4">
+        <p className="font-display text-[1.15rem] leading-[1.05]">{/[.!?]$/.test(headline) ? headline : `${headline}.`}</p>
+        {v.sentence && <p className="mt-2 line-clamp-3 text-[0.6rem] leading-relaxed text-[#5a5b60]">{String(v.sentence)}</p>}
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          <span className="rounded-sm bg-[#1e2b5c] px-2.5 py-1 text-[0.55rem] font-semibold text-[#eeeae0]">{String(v.primaryLabel || "Button")}</span>
+          {v.secondaryLabel && (
+            <span className="rounded-sm border border-[#1e2b5c] px-2.5 py-1 text-[0.55rem] font-semibold text-[#1e2b5c]">{String(v.secondaryLabel)}</span>
           )}
-          <p className="mt-2 font-display text-[1.35rem] leading-[0.95] font-semibold tracking-[-0.04em]">
-            {String(v.line1 || "Line 1")}
-            <br />
-            {String(v.line2 || "Line 2")}
-            <br />
-            <span className="text-gradient font-serif font-normal italic">{String(v.line3 || "line 3")}</span>.
-          </p>
-          {v.sentence && <p className="mt-2 line-clamp-2 text-[0.6rem] leading-relaxed text-white/65">{String(v.sentence)}</p>}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[linear-gradient(110deg,#e3a56f,#f3cf9e)] px-2.5 py-1 text-[0.55rem] font-medium text-[#1a110a]">
-              {String(v.primaryLabel || "Button")}
-              <ArrowRight className="size-2.5" />
-            </span>
-            {v.secondaryLabel && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[0.55rem]">
-                <ScanLine className="size-2.5" />
-                {String(v.secondaryLabel)}
-              </span>
-            )}
-          </div>
         </div>
-        <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[linear-gradient(160deg,#d8cdbd,#b7aa97)]">
-          <svg viewBox="0 0 80 100" className="size-full" aria-hidden>
-            <rect x="8" y="10" width="26" height="50" fill="#f4efe6" stroke="#1b1816" strokeWidth="1.5" />
-            <path d="M21 10v50M8 35h26" stroke="#1b1816" strokeWidth="1" />
-            <polygon points="40,30 60,35 60,60 40,55" fill="#fff6e4" opacity="0.6" />
-            <rect x="0" y="74" width="80" height="26" fill="#a47b55" />
-            <rect x="30" y="62" width="44" height="14" rx="4" fill="#efe7da" />
-            <rect x="32" y="56" width="13" height="10" rx="3" fill="#e2d8c9" />
-            <rect x="46" y="56" width="13" height="10" rx="3" fill="#e2d8c9" />
-            <rect x="60" y="56" width="13" height="10" rx="3" fill="#e2d8c9" />
-            <rect x="35" y="58" width="8" height="6" rx="2" fill="#a95c37" />
-          </svg>
-        </div>
+      </div>
+      <div className="bg-[#1e2b5c]">
+        <svg viewBox="0 0 120 100" className="size-full" aria-hidden>
+          <g stroke="#eeeae0" strokeWidth="0.8" fill="none" strokeOpacity="0.8">
+            <path d="M0 72H120" />
+            <rect x="70" y="16" width="30" height="34" />
+            <path d="M85 16v34M70 33h30" />
+          </g>
+          <rect x="24" y="58" width="60" height="12" rx="3" fill="#7a4a26" />
+          <rect x="28" y="49" width="52" height="12" rx="4" fill="#8b5a33" />
+          <path d="M24 80H84" stroke="#eeeae0" strokeWidth="0.8" />
+          <rect x="44" y="76" width="20" height="8" rx="4" fill="#eeeae0" />
+        </svg>
       </div>
     </div>
   );
@@ -110,32 +87,28 @@ function HomePreview({ v }: { v: Values }) {
 function BannerPreview({ v }: { v: Values }) {
   const on = Boolean(v.enabled) && String(v.text ?? "").trim();
   return (
-    <div className="overflow-hidden rounded-2xl ring-1 ring-line">
+    <div className="overflow-hidden rounded border border-line">
       {on ? (
-        <div className="relative flex items-center justify-center gap-2 bg-[#e3a56f] px-8 py-2 text-center text-xs text-[#1a110a]">
+        <div className="relative flex items-center justify-center gap-2 bg-[#1e2b5c] px-8 py-2 text-center text-xs text-[#eeeae0]">
           <span className="truncate">{String(v.text)}</span>
-          {v.href && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold underline underline-offset-2">
-              {String(v.linkLabel || "Learn more")}
-              <ArrowRight className="size-3" />
-            </span>
-          )}
+          {v.href && <span className="shrink-0 font-semibold underline underline-offset-2">{String(v.linkLabel || "Learn more")}</span>}
           <X className="absolute right-2 size-3 opacity-70" />
         </div>
       ) : (
         <div className="bg-surface-2 px-4 py-2 text-center text-xs text-muted">The bar is off: nothing shows above the header.</div>
       )}
-      <div className="flex items-center justify-between bg-[#0c0a09] px-4 py-3">
-        <span className="text-[0.65rem] font-semibold text-white">
-          Home <span className="font-serif font-normal text-[#e3a56f] italic">Decor</span>
-        </span>
-        <span className="flex gap-3 text-[0.55rem] text-white/60">
-          <span>Shop</span>
-          <span>AR Studio</span>
-          <span>About</span>
+      <div className="flex items-center justify-between border-b border-[#d4cec0] bg-[#eeeae0] px-4 py-3 text-[#14161c]">
+        <span className="font-display text-[0.8rem]">Home Decor</span>
+        <span className="flex gap-3 text-[0.55rem] text-[#33353c]">
+          <span>Sofas</span>
+          <span>Chairs</span>
+          <span>Tables</span>
         </span>
       </div>
-      <div className="h-16 bg-[linear-gradient(180deg,#0c0a09,#1a1410)]" />
+      <div className="grid h-16 grid-cols-2">
+        <div className="bg-[#eeeae0]" />
+        <div className="bg-[#1e2b5c]" />
+      </div>
       {(v.startsAt || v.endsAt) && (
         <p className="flex items-center gap-1.5 bg-surface px-4 py-2 text-[0.68rem] text-muted">
           <CalendarDays className="size-3" />
@@ -149,35 +122,35 @@ function BannerPreview({ v }: { v: Values }) {
 function SettingsPreview({ v }: { v: Values }) {
   const social = ["instagram", "facebook", "youtube", "pinterest"].filter((k) => v[k]);
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#0c0a09] p-5 text-white ring-1 ring-white/10">
-      <p className="font-display text-lg font-semibold tracking-tight">
+    <div className="overflow-hidden rounded border border-[#d4cec0] bg-[#f7f4ec] p-5 text-[#14161c]">
+      <p className="font-display text-lg">
         {String(v.name || "Store name")}
       </p>
-      {v.tagline && <p className="mt-1 text-[0.68rem] text-white/60">{String(v.tagline)}</p>}
-      <ul className="mt-4 space-y-2 text-xs text-white/80">
+      {v.tagline && <p className="mt-1 text-[0.68rem] text-[#5a5b60]">{String(v.tagline)}</p>}
+      <ul className="mt-4 space-y-2 text-xs text-[#33353c]">
         <li className="flex items-start gap-2">
-          <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#e3a56f]" />
+          <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#7a4a26]" />
           {String(v.address || "Address")}
         </li>
         <li className="flex items-center gap-2">
-          <Phone className="size-3.5 shrink-0 text-[#e3a56f]" />
+          <Phone className="size-3.5 shrink-0 text-[#7a4a26]" />
           {String(v.phone || "Phone")}
         </li>
         <li className="flex items-center gap-2 break-all">
-          <Mail className="size-3.5 shrink-0 text-[#e3a56f]" />
+          <Mail className="size-3.5 shrink-0 text-[#7a4a26]" />
           {String(v.email || "Email")}
         </li>
       </ul>
       {(social.length > 0 || v.whatsapp) && (
         <div className="mt-4 flex flex-wrap gap-1.5">
           {[...social, ...(v.whatsapp ? ["whatsapp"] : [])].map((s) => (
-            <span key={s} className="rounded-full border border-white/15 px-2 py-0.5 text-[0.6rem] capitalize">
+            <span key={s} className="rounded-sm px-0 py-0.5 text-[0.6rem] font-semibold text-[#1e2b5c] capitalize">
               {s}
             </span>
           ))}
         </div>
       )}
-      <p className="mt-5 border-t border-white/10 pt-3 text-[0.6rem] text-white/45">© 2026 {String(v.name || "Store name")}</p>
+      <p className="mt-5 border-t border-[#d4cec0] pt-3 text-[0.6rem] text-[#5a5b60]">© 2026 {String(v.name || "Store name")}</p>
     </div>
   );
 }
@@ -230,11 +203,11 @@ export function BlockForm({
         {sections.map((section, i) => {
           const Icon = section.icon ? ICONS[section.icon] : null;
           return (
-            <section key={section.title ?? i} className="rounded-card bg-surface p-5 ring-1 ring-line sm:p-6">
+            <section key={section.title ?? i} className="rounded-card bg-surface p-5 border border-line sm:p-6">
               {section.title && (
                 <div className="mb-5 flex items-start gap-3">
                   {Icon && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+                    <span className="grid size-9 shrink-0 place-items-center rounded bg-accent-soft text-accent">
                       <Icon className="size-4" aria-hidden />
                     </span>
                   )}
@@ -249,7 +222,7 @@ export function BlockForm({
                   f.type === "checkbox" ? (
                     <label
                       key={f.name}
-                      className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-[var(--field)] px-4 py-3.5 text-sm font-medium transition has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10 sm:col-span-2"
+                      className="flex cursor-pointer items-center gap-3 rounded border border-line bg-[var(--field)] px-4 py-3.5 text-sm font-medium transition has-[:checked]:border-accent/50 has-[:checked]:bg-accent/10 sm:col-span-2"
                     >
                       <input type="checkbox" name={f.name} defaultChecked={checked(f.name)} className="size-4 accent-[var(--accent)]" />
                       <span>
@@ -303,7 +276,7 @@ export function BlockForm({
           );
         })}
 
-        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded-[1.5rem] p-2 pl-2">
+        <div className="glass sticky bottom-3 z-10 !bg-surface-solid/90 shadow-[var(--shadow-lift)] flex flex-wrap items-center gap-3 rounded p-2 pl-2">
           <SubmitButton size="lg" pendingText="Saving…">
             {submitLabel}
           </SubmitButton>

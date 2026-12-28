@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /** Shared look for text inputs, selects and textareas. */
 export const controlStyles =
-  "w-full rounded-xl border border-line bg-[var(--field)] px-4 text-sm text-ink shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] placeholder:text-muted/60 transition-all duration-200 hover:border-accent/30 focus:border-accent/70 focus:bg-[var(--field-focus)] focus:shadow-[0_0_0_4px_var(--glow)] focus:outline-none disabled:opacity-60 aria-[invalid=true]:border-red-600 dark:aria-[invalid=true]:border-red-400";
+  "w-full rounded border border-line bg-[var(--field)] px-4 text-sm text-ink shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] placeholder:text-muted/60 transition-all duration-200 hover:border-accent/30 focus:border-accent/70 focus:bg-[var(--field-focus)] focus:shadow-[0_0_0_4px_var(--glow)] focus:outline-none disabled:opacity-60 aria-[invalid=true]:border-red-600 dark:aria-[invalid=true]:border-red-400";
 
 type FieldProps = {
   label: string;
@@ -97,7 +97,7 @@ export function FormMessage({ ok, children }: { ok?: boolean; children?: React.R
     <p
       role={ok ? "status" : "alert"}
       className={cn(
-        "rounded-xl border px-4 py-3 text-sm",
+        "rounded border px-4 py-3 text-sm",
         ok
           ? "border-emerald-700/25 bg-emerald-700/10 text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-200"
           : "border-red-700/25 bg-red-700/10 text-red-900 dark:border-red-400/25 dark:bg-red-400/10 dark:text-red-200",

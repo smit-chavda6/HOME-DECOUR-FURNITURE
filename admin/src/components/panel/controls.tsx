@@ -47,7 +47,7 @@ export function ConfirmButton({
           });
         }}
         className={cn(
-          "inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors",
+          "inline-flex h-8 items-center gap-1.5 rounded px-3 text-xs font-medium transition-colors",
           armed
             ? "bg-red-700 text-white"
             : "text-red-700 hover:bg-red-700/10 dark:text-red-400",
@@ -148,7 +148,7 @@ export function ToggleSwitch({
         });
       }}
       className={cn(
-        "relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60",
+        "relative h-6 w-11 shrink-0 rounded transition-colors disabled:opacity-60",
         on ? "bg-sage" : "bg-line",
       )}
     >

@@ -58,7 +58,7 @@ function Item({
       {selected && (
         <mesh rotation-x={-Math.PI / 2} position-y={0.005}>
           <ringGeometry args={[radius, radius + 0.03, 64]} />
-          <meshBasicMaterial color="#e3a56f" transparent opacity={0.9} />
+          <meshBasicMaterial color="#eeeae0" transparent opacity={0.9} />
         </mesh>
       )}
     </group>

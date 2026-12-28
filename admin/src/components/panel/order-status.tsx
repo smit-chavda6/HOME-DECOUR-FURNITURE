@@ -1,19 +1,20 @@
 import { orderStatusLabel } from "@/lib/order-status";
 import { cn } from "@/lib/utils";
 
+// Calm, print-like tags: teak while it is with us, indigo on the road, green when done, madder for problems.
 const tone: Record<string, string> = {
-  pending_payment: "bg-amber-600/15 text-amber-800 dark:text-amber-300",
-  placed: "bg-sky-600/15 text-sky-800 dark:text-sky-300",
-  confirmed: "bg-indigo-600/15 text-indigo-800 dark:text-indigo-300",
-  shipped: "bg-violet-600/15 text-violet-800 dark:text-violet-300",
-  delivered: "bg-emerald-600/15 text-emerald-800 dark:text-emerald-300",
-  cancelled: "bg-red-600/15 text-red-800 dark:text-red-300",
+  pending_payment: "bg-[#f3e3c3] text-[#6b4510]",
+  placed: "bg-teak-soft text-[#5a3415]",
+  confirmed: "bg-teak-soft text-[#5a3415]",
+  shipped: "bg-accent-soft text-accent",
+  delivered: "bg-[#dcebd9] text-sage",
+  cancelled: "bg-[#f3d9d5] text-danger",
 };
 
-/** Coloured pill showing where an order is. */
+/** A small tag showing where an order is. */
 export function OrderStatus({ status }: { status: string }) {
   return (
-    <span className={cn("inline-flex rounded-full px-3 py-1 text-xs font-semibold", tone[status] ?? "bg-surface-2 text-ink")}>
+    <span className={cn("inline-flex rounded-sm px-2.5 py-1 text-[0.8125rem] font-semibold", tone[status] ?? "bg-surface-2 text-ink")}>
       {orderStatusLabel[status] ?? status}
     </span>
   );

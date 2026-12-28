@@ -79,7 +79,7 @@ export default async function AdminsPage() {
                 <div className="min-w-0">
                   <p className="truncate font-display text-lg font-semibold tracking-tight">
                     {a.name}
-                    {a.id === me.id && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 align-middle text-[0.65rem] font-medium text-accent">You</span>}
+                    {a.id === me.id && <span className="ml-2 rounded bg-accent/15 px-2 py-0.5 align-middle text-[0.65rem] font-medium text-accent">You</span>}
                   </p>
                   <p className="truncate text-sm text-muted">
                     @{a.username} · {a.email}
@@ -109,11 +109,11 @@ export default async function AdminsPage() {
 
         <SectionCard icon={KeyRound} title="Your password" description="Changing it signs you out on every other device.">
           <ChangePasswordForm />
-          <form action={logoutEverywhereAction} className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface-2 p-4">
+          <form action={logoutEverywhereAction} className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded bg-surface-2 p-4">
             <p className="text-sm text-muted">Lost a device or left yourself signed in somewhere?</p>
             <button
               type="submit"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-medium transition hover:border-accent/50 hover:text-accent"
+              className="inline-flex h-10 items-center gap-2 rounded border border-line bg-surface px-4 text-sm font-medium transition hover:border-accent/50 hover:text-accent"
             >
               <LogOut className="size-4" aria-hidden />
               Sign out everywhere
@@ -127,8 +127,8 @@ export default async function AdminsPage() {
           {log.map((entry) => {
             const { icon: Icon, tone } = kind(entry.action);
             return (
-              <li key={entry.id} className="relative flex items-start gap-3 rounded-xl px-1 py-2 transition hover:bg-surface-2">
-                <span className={cn("relative z-10 grid size-8 shrink-0 place-items-center rounded-full ring-4 ring-[var(--surface-solid)]", tone)}>
+              <li key={entry.id} className="relative flex items-start gap-3 rounded px-1 py-2 transition hover:bg-surface-2">
+                <span className={cn("relative z-10 grid size-8 shrink-0 place-items-center rounded ring-4 ring-[var(--surface-solid)]", tone)}>
                   <Icon className="size-3.5" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">

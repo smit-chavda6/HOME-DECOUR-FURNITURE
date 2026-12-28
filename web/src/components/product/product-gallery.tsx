@@ -30,7 +30,7 @@ export function ProductGallery({ name, images, modelUrl }: ProductGalleryProps) 
                 aria-label={`Show image ${index + 1} of ${images.length}`}
                 aria-pressed={view === index}
                 className={cn(
-                  "relative block size-20 overflow-hidden rounded-xl bg-surface-2 ring-2 ring-offset-2 ring-offset-bg transition",
+                  "relative block size-20 overflow-hidden rounded bg-surface-2 ring-2 ring-offset-2 ring-offset-bg transition",
                   view === index ? "ring-accent" : "ring-transparent hover:ring-line",
                 )}
               >
@@ -45,7 +45,7 @@ export function ProductGallery({ name, images, modelUrl }: ProductGalleryProps) 
                 onClick={() => setView("3d")}
                 aria-pressed={view === "3d"}
                 className={cn(
-                  "flex size-20 flex-col items-center justify-center gap-1 rounded-xl bg-inverse text-xs font-semibold text-inverse-ink ring-2 ring-offset-2 ring-offset-bg transition",
+                  "flex size-20 flex-col items-center justify-center gap-1 rounded bg-indigo text-xs font-semibold text-on-indigo ring-2 ring-offset-2 ring-offset-bg transition",
                   view === "3d" ? "ring-accent" : "ring-transparent hover:ring-line",
                 )}
               >
@@ -57,7 +57,7 @@ export function ProductGallery({ name, images, modelUrl }: ProductGalleryProps) 
         </ul>
       )}
 
-      <div className="relative aspect-square flex-1 overflow-hidden rounded-panel bg-surface-2">
+      <div className="relative aspect-square flex-1 overflow-hidden rounded bg-surface-2">
         {view === "3d" && modelUrl ? (
           <ModelViewer
             src={modelUrl}

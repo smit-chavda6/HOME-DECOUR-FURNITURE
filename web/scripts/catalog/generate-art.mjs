@@ -1,7 +1,7 @@
 /**
  * Writes the catalogue SVGs to public/image/catalog/:
  *   <slug>.svg      main studio shot
- *   <slug>-alt.svg  the same piece on the dark "noir" backdrop (gallery image)
+ *   <slug>-alt.svg  the same piece against the brand indigo (gallery image)
  * and the wide room scenes to public/image/rooms/<name>.svg (see rooms.mjs).
  *
  * Run: node scripts/catalog/generate-art.mjs

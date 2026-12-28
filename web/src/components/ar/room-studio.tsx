@@ -229,7 +229,7 @@ export function RoomStudio({ products, backdrop, initialSlug, onClose }: RoomStu
         </div>
 
         {/* View angle: match the virtual floor to the camera or photo. */}
-        <label className="absolute top-1/2 right-3 flex -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-black/40 px-2 py-4 text-[0.65rem] tracking-wide text-white/80 uppercase backdrop-blur-md">
+        <label className="absolute top-1/2 right-3 flex -translate-y-1/2 flex-col items-center gap-2 rounded bg-black/40 px-2 py-4 text-[0.65rem] tracking-wide text-white/80 backdrop-blur-md">
           <span>High</span>
           <input
             type="range"
@@ -239,26 +239,26 @@ export function RoomStudio({ products, backdrop, initialSlug, onClose }: RoomStu
             value={cameraHeight}
             onChange={(e) => setCameraHeight(Number(e.target.value))}
             aria-label="Viewing height"
-            className="h-32 w-1.5 accent-[#e3a56f] [writing-mode:vertical-lr] [direction:rtl]"
+            className="h-32 w-1.5 accent-[#eeeae0] [writing-mode:vertical-lr] [direction:rtl]"
           />
           <span>Low</span>
         </label>
 
         {toast && (
-          <p role="status" className="absolute top-20 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-4 py-2 text-sm backdrop-blur">
+          <p role="status" className="absolute top-20 left-1/2 -translate-x-1/2 rounded bg-black/70 px-4 py-2 text-sm backdrop-blur">
             {toast}
           </p>
         )}
 
         {items.length === 0 && (
-          <p className="absolute inset-x-0 top-1/2 mx-auto w-fit -translate-y-1/2 rounded-full bg-black/60 px-5 py-3 text-sm backdrop-blur">
+          <p className="absolute inset-x-0 top-1/2 mx-auto w-fit -translate-y-1/2 rounded bg-black/60 px-5 py-3 text-sm backdrop-blur">
             Pick a piece below to place it in your room
           </p>
         )}
 
         {/* Controls for the selected piece */}
         {current && (
-          <div className="absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 rounded-full bg-black/50 p-2 backdrop-blur-md">
+          <div className="absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 rounded bg-black/50 p-2 backdrop-blur-md">
             <span className="hidden max-w-40 truncate px-3 text-sm sm:block">{current.product.name}</span>
             <IconButton label="Turn left" onClick={() => update(current.uid, { rotation: current.rotation + Math.PI / 12 })}>
               <RotateCcw className="size-4" />
@@ -298,16 +298,16 @@ export function RoomStudio({ products, backdrop, initialSlug, onClose }: RoomStu
                 <button
                   type="button"
                   onClick={() => add(p)}
-                  className="flex items-center gap-2 rounded-2xl bg-white/[0.06] p-1.5 pr-3 text-left transition-colors hover:bg-white/[0.12]"
+                  className="flex items-center gap-2 rounded bg-white/[0.06] p-1.5 pr-3 text-left transition-colors hover:bg-white/[0.12]"
                 >
-                  <span className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-white/10">
+                  <span className="relative size-11 shrink-0 overflow-hidden rounded bg-white/10">
                     {p.image && <Image src={p.image} alt="" fill sizes="44px" className="object-cover" />}
                   </span>
                   <span>
                     <span className="block max-w-32 truncate text-xs font-medium">{p.name}</span>
                     <span className="block text-[0.7rem] text-white/60 tabular-nums">{formatPrice(p.price)}</span>
                   </span>
-                  <Plus className="size-4 text-[#e3a56f]" aria-hidden />
+                  <Plus className="size-4 text-[#d39b68]" aria-hidden />
                 </button>
               </li>
             ))}
@@ -327,7 +327,7 @@ export function RoomStudio({ products, backdrop, initialSlug, onClose }: RoomStu
                   : "These pieces are sold out right now",
               );
             }}
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#e3a56f] px-4 text-sm font-semibold text-black disabled:opacity-40 sm:px-5"
+            className="inline-flex h-12 shrink-0 items-center gap-2 rounded bg-[#eeeae0] px-4 text-sm font-semibold text-[#1e2b5c] disabled:opacity-40 sm:px-5"
           >
             <ShoppingBag className="size-4" aria-hidden />
             <span className="hidden sm:inline">Add room to cart</span>

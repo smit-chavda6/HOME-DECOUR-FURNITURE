@@ -1,41 +1,43 @@
 @import "tailwindcss";
 
 /*
- * The admin is always light ("light & airy"), whatever the computer's
- * setting: white cards on a soft warm-grey page, near-black text and one
- * terracotta accent. Tailwind's `dark:` variant is tied to a class that is
- * never set, so OS dark mode cannot leak dark styles onto light surfaces.
+ * The admin wears the shop's "Made in Ahmedabad" look: undyed cotton page,
+ * paler cotton panels, an indigo sidebar and buttons, teak for figures and
+ * charts, madder red only for problems. Always light: Tailwind's `dark:`
+ * variant is tied to a class that is never set, so OS dark mode cannot leak in.
  */
 @custom-variant dark (&:where(.force-dark, .force-dark *));
 
 :root {
-  --bg: #f6f5f2;
-  --surface: #ffffff;
-  --surface-solid: #ffffff;
-  --surface-2: #f2f0ec;
-  --surface-3: #ebe8e2;
-  --ink: #111111;
-  --ink-2: #3d3d3a;
-  --muted: #6b6a66;
-  --line: #e7e5e0;
-  --line-strong: #d9d6cf;
-  --accent: #c2410c;
-  --accent-2: #ea580c;
-  --accent-soft: #fdf1ea;
-  --accent-ink: #ffffff;
-  --sage: #15803d;
-  --warn: #b45309;
-  --danger: #b91c1c;
-  --glass: rgb(255 255 255 / 0.86);
-  --glass-line: #e7e5e0;
-  --glow: rgb(194 65 12 / 0.16);
-  --series-1: #c2410c; /* validated: light band, 3:1 on white */
-  --grid: #eeece7;
-  --field: #ffffff;
+  --bg: #eeeae0;
+  --surface: #f7f4ec;
+  --surface-solid: #f7f4ec;
+  --surface-2: #e9e4d8;
+  --surface-3: #e2dcce;
+  --ink: #14161c;
+  --ink-2: #33353c;
+  --muted: #5a5b60;
+  --line: #d4cec0;
+  --line-strong: #c3bcac;
+  --accent: #1e2b5c; /* indigo */
+  --accent-2: #2c3d7a;
+  --accent-soft: #dfe3ee;
+  --accent-ink: #eeeae0;
+  --teak: #7a4a26;
+  --teak-soft: #eddcc4;
+  --sage: #2f6b3a;
+  --warn: #8a5a12;
+  --danger: #b23a2e; /* madder */
+  --glass: #f7f4ec;
+  --glass-line: #d4cec0;
+  --glow: transparent;
+  --series-1: #7a4a26; /* teak line on cotton panels */
+  --grid: #e2dcce;
+  --field: #fbf9f4;
   --field-focus: #ffffff;
-  --shadow-sm: 0 1px 2px rgb(17 17 17 / 0.04);
-  --shadow-card: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px -14px rgb(17 17 17 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(17 17 17 / 0.04), 0 18px 40px -18px rgb(17 17 17 / 0.22);
+  --shadow-sm: none;
+  --shadow-card: none;
+  --shadow-lift: 0 14px 30px -20px rgb(20 22 28 / 0.35);
   color-scheme: light;
 }
 
@@ -54,24 +56,45 @@
   --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-teak: var(--teak);
+  --color-teak-soft: var(--teak-soft);
   --color-sage: var(--sage);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  --font-serif: var(--font-display-face), ui-serif, Georgia, serif;
+  /* No monospace labels: mono falls back to the body face. */
+  --font-mono: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1rem;
+  --radius-card: 0.375rem;
 }
 
 @layer base {
+  /* synthesis-everywhere: Young Serif has one weight, so never fake a bold. */
+  * {
+    font-synthesis-weight: none;
+  }
+
   body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: -0.01em;
+  }
+  h1 em,
+  h2 em {
+    font-style: normal;
+    color: inherit;
   }
 
   :focus-visible {
@@ -100,40 +123,27 @@
 
   /* Accent words in titles: solid terracotta, no gradient. */
   .text-gradient {
-    color: var(--accent);
+    color: inherit;
   }
 
-  /* A light wash that sweeps across a card on hover. */
   .sheen {
     position: relative;
-    overflow: hidden;
-  }
-  .sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
-    transform: translateX(-120%);
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-  .sheen:hover::after {
-    transform: translateX(120%);
   }
 }
 
 @layer utilities {
+  /* Small label: sentence case, never mono or caps. */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--teak);
   }
 
   /* Page entrance: direct children rise in, one after another. */
+  /* Kept as a hook; pages no longer animate in. */
   .rise > * {
-    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: none;
   }
   .rise > :nth-child(2) { animation-delay: 50ms; }
   .rise > :nth-child(3) { animation-delay: 100ms; }
@@ -151,7 +161,7 @@
     animation: fade 1.2s ease forwards;
   }
   .float-slow {
-    animation: float 9s ease-in-out infinite;
+    animation: none;
   }
 }
 
